@@ -972,7 +972,7 @@ function createInitialWorkbook() {
 
           '1,0': { value: 'Docs Inside Cells', bold: true },
           '1,1': {
-            value: 'Click the indigo Doc badge on any cell (or type /doc) to open a rich nested document drawer right inside that cell. Perfect for briefs, specs, and meeting notes.',
+            value: 'Click the teal Doc badge on any cell (or type /doc) to open a rich nested document drawer right inside that cell. Perfect for briefs, specs, and meeting notes.',
             docTitle: 'Nested Doc Guide',
             docContent: 'You can attach full multi-paragraph documents inside any spreadsheet cell, OR add a dedicated Doc Tab at the bottom bar.'
           },
@@ -995,16 +995,16 @@ function createInitialWorkbook() {
           '3,4': { value: '12', align: 'right' },
           '3,5': { value: '950', align: 'right' },
 
-          '4,0': { value: 'TOTALS (Live Formula)', bold: true, bg: '#EEF2FF', color: '#312E81' },
-          '4,1': { value: 'Automatically calculated from rows above — edit any number in columns E or F to watch it update!', italic: true, bg: '#EEF2FF' },
-          '4,2': { value: '4 Tasks', align: 'center', bg: '#EEF2FF', bold: true },
-          '4,3': { value: '75% Ready', align: 'center', bg: '#EEF2FF', bold: true, color: '#4338CA' },
-          '4,4': { value: '=SUM(E1:E4)', bold: true, align: 'right', bg: '#EEF2FF', color: '#312E81' },
-          '4,5': { value: '=SUM(F1:F4)', bold: true, align: 'right', bg: '#EEF2FF', color: '#312E81' },
+          '4,0': { value: 'TOTALS (Live Formula)', bold: true, bg: '#CCFBF1', color: '#0F766E' },
+          '4,1': { value: 'Automatically calculated from rows above — edit any number in columns E or F to watch it update!', italic: true, bg: '#CCFBF1' },
+          '4,2': { value: '4 Tasks', align: 'center', bg: '#CCFBF1', bold: true },
+          '4,3': { value: '75% Ready', align: 'center', bg: '#CCFBF1', bold: true, color: '#0F766E' },
+          '4,4': { value: '=SUM(E1:E4)', bold: true, align: 'right', bg: '#CCFBF1', color: '#0F766E' },
+          '4,5': { value: '=SUM(F1:F4)', bold: true, align: 'right', bg: '#CCFBF1', color: '#0F766E' },
 
-          '5,0': { value: 'AVERAGE', bold: true, bg: '#F8FAFC', color: '#475569' },
-          '5,4': { value: '=AVG(E1:E4)', align: 'right', bg: '#F8FAFC', italic: true },
-          '5,5': { value: '=AVG(F1:F4)', align: 'right', bg: '#F8FAFC', italic: true }
+          '5,0': { value: 'AVERAGE', bold: true, bg: '#F1F5F9', color: '#334155' },
+          '5,4': { value: '=AVG(E1:E4)', align: 'right', bg: '#F1F5F9', italic: true },
+          '5,5': { value: '=AVG(F1:F4)', align: 'right', bg: '#F1F5F9', italic: true }
         }
       },
       {
@@ -1052,19 +1052,19 @@ const SLASH_COMMANDS = [
 
 const BG_PALETTE = [
   { label: 'None', value: '' },
-  { label: 'Indigo Tint', value: '#EEF2FF' },
+  { label: 'Teal Tint', value: '#CCFBF1' },
   { label: 'Emerald Tint', value: '#DCFCE7' },
   { label: 'Amber Tint', value: '#FEF3C7' },
   { label: 'Rose Tint', value: '#FFE4E6' },
   { label: 'Sky Tint', value: '#E0F2FE' },
   { label: 'Slate Tint', value: '#F1F5F9' },
-  { label: 'Purple Tint', value: '#F3E8FF' }
+  { label: 'Indigo Tint', value: '#EEF2FF' }
 ];
 
 const TEXT_PALETTE = [
   { label: 'Default', value: '' },
   { label: 'Slate', value: '#334155' },
-  { label: 'Indigo', value: '#3730A3' },
+  { label: 'Teal', value: '#0F766E' },
   { label: 'Green', value: '#166534' },
   { label: 'Amber', value: '#92400E' },
   { label: 'Red', value: '#991B1B' },
@@ -1073,23 +1073,25 @@ const TEXT_PALETTE = [
 ];
 
 const DARK_BG_MAP = {
-  '#EEF2FF': '#1E1B4B',
-  '#DCFCE7': '#052E16',
-  '#FEF3C7': '#451A03',
-  '#FFE4E6': '#4C0519',
-  '#E0F2FE': '#082F49',
-  '#F1F5F9': '#1E293B',
-  '#F3E8FF': '#3B0764'
+  '#CCFBF1': '#102826',
+  '#EEF2FF': '#1a1d2b',
+  '#DCFCE7': '#10231b',
+  '#FEF3C7': '#262012',
+  '#FFE4E6': '#29151b',
+  '#E0F2FE': '#10212b',
+  '#F1F5F9': '#1b2029',
+  '#F3E8FF': '#23182e'
 };
 
 const DARK_TEXT_MAP = {
-  '#334155': '#CBD5E1',
-  '#3730A3': '#A5B4FC',
-  '#166534': '#86EFAC',
-  '#92400E': '#FCD34D',
-  '#991B1B': '#FCA5A5',
-  '#1E40AF': '#93C5FD',
-  '#6B21A8': '#D8B4FE'
+  '#334155': '#c7d0de',
+  '#0F766E': '#5eead4',
+  '#3730A3': '#a5b4fc',
+  '#166534': '#86efac',
+  '#92400E': '#fcd34d',
+  '#991B1B': '#fca5a5',
+  '#1E40AF': '#93c5fd',
+  '#6B21A8': '#d8b4fe'
 };
 
 // ============================================================================
@@ -1106,41 +1108,39 @@ function AutoExpandCell({
     if (isEditing && taRef.current) {
       taRef.current.focus();
       taRef.current.style.height = 'auto';
-      taRef.current.style.height = `${Math.max(32, taRef.current.scrollHeight)}px`;
+      taRef.current.style.height = `${Math.max(24, taRef.current.scrollHeight)}px`;
     }
   }, [isEditing, cell?.value]);
 
-  const padClass = density === 'compact' ? 'px-2 py-1.5' : density === 'spacious' ? 'px-3.5 py-3' : 'px-2.5 py-2';
-  const sizeClass = cell?.fontSize === 'lg' ? 'text-base' : cell?.fontSize === 'sm' ? 'text-xs' : 'text-sm';
+  const padClass = density === 'compact' ? 'px-2 py-1' : density === 'spacious' ? 'px-3.5 py-2.5' : 'px-2.5 py-1.5';
+  const sizeClass = cell?.fontSize === 'lg' ? 'text-[15px]' : cell?.fontSize === 'sm' ? 'text-xs' : 'text-[13px]';
   const alignClass = cell?.align === 'center' ? 'text-center' : cell?.align === 'right' ? 'text-right' : 'text-left';
 
   const resolvedColor = cell?.color
     ? (darkMode ? (DARK_TEXT_MAP[cell.color] || cell.color) : cell.color)
-    : (darkMode ? '#F1F5F9' : '#0F172A');
+    : undefined;
 
   const resolvedBg = cell?.bg
     ? (darkMode ? (DARK_BG_MAP[cell.bg] || cell.bg) : cell.bg)
-    : (isSelected ? (darkMode ? '#1E293B' : '#F8FAFC') : (darkMode ? '#0F172A' : '#FFFFFF'));
+    : undefined;
 
   const textStyle = {
-    fontWeight: cell?.bold ? 700 : 400,
+    fontWeight: cell?.bold ? 600 : 400,
     fontStyle: cell?.italic ? 'italic' : 'normal',
     textDecoration: [cell?.underline ? 'underline' : '', cell?.strike ? 'line-through' : ''].filter(Boolean).join(' ') || 'none',
-    color: resolvedColor
+    color: resolvedColor || 'var(--fs-ink)'
   };
-
-  
 
   return (
     <td
       onClick={() => onSelect(r, c)}
       onDoubleClick={() => onStartEdit(r, c)}
-      style={{ backgroundColor: resolvedBg }}
-      className={`border border-slate-200 dark:border-slate-700/80 align-top transition-all duration-150 relative group ${
-        isSelected ? 'ring-2 ring-indigo-500 ring-inset shadow-[inset_0_0_12px_rgba(99,102,241,0.12)] z-10' : 'hover:bg-slate-50/70 dark:hover:bg-slate-800/50'
+      style={{ backgroundColor: resolvedBg || 'var(--fs-surface)' }}
+      className={`border-b border-r border-[var(--fs-border)] align-top relative group transition-colors duration-100 ${
+        isSelected ? 'fs-cell-selected z-10' : 'hover:bg-[var(--fs-hover)]'
       }`}
     >
-      <div className={`${padClass} min-h-[38px] flex flex-col justify-between gap-1`}>
+      <div className={`${padClass} min-h-[34px] flex flex-col justify-between gap-1`}>
         {isEditing ? (
           <textarea
             ref={taRef}
@@ -1148,18 +1148,20 @@ function AutoExpandCell({
             value={cell?.value ?? ''}
             onChange={(e) => {
               e.target.style.height = 'auto';
-              e.target.style.height = `${Math.max(32, e.target.scrollHeight)}px`;
+              e.target.style.height = `${Math.max(24, e.target.scrollHeight)}px`;
               onChange(r, c, e.target.value);
             }}
             onKeyDown={(e) => onKeyDown(e, r, c)}
             style={textStyle}
             placeholder="Type text, =SUM(...), or /"
-            className={`w-full bg-transparent outline-none resize-none overflow-hidden leading-relaxed whitespace-pre-wrap break-words ${sizeClass} ${alignClass}`}
+            className={`w-full bg-transparent outline-none resize-none overflow-hidden leading-[1.45] whitespace-pre-wrap break-words ${sizeClass} ${alignClass} ${
+              (cell?.value ?? '').startsWith('=') ? 'font-mono' : ''
+            }`}
           />
         ) : (
           <div
             style={textStyle}
-            className={`w-full leading-relaxed whitespace-pre-wrap break-words min-h-[22px] cursor-text ${sizeClass} ${alignClass}`}
+            className={`w-full leading-[1.45] whitespace-pre-wrap break-words min-h-[19px] cursor-text ${sizeClass} ${alignClass}`}
           >
             {formatCellDisplay(displayValue, cell?.numFormat) || <span className="text-transparent select-none">.</span>}
           </div>
@@ -1173,11 +1175,11 @@ function AutoExpandCell({
               e.stopPropagation();
               onOpenDoc(r, c);
             }}
-            className="self-start inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/80 dark:text-indigo-300 dark:border-indigo-800 text-[11px] font-medium transition-colors"
+            className="self-start inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[5px] bg-[var(--fs-accent-soft)] text-[var(--fs-accent-ink)] border border-[var(--fs-accent)]/25 hover:border-[var(--fs-accent)]/50 text-[11px] font-medium leading-none"
             title="Open nested document in this cell"
           >
             <FileText className="w-3 h-3 shrink-0" />
-            <span className="truncate max-w-[140px]">{cell.docTitle || 'Attached Doc'}</span>
+            <span className="truncate max-w-[148px]">{cell.docTitle || 'Doc'}</span>
           </button>
         ) : isSelected && !isEditing ? (
           <button
@@ -1186,10 +1188,10 @@ function AutoExpandCell({
               e.stopPropagation();
               onOpenDoc(r, c);
             }}
-            className="opacity-0 group-hover:opacity-100 focus:opacity-100 self-end inline-flex items-center gap-1 text-[10px] text-slate-400 hover:text-indigo-600 dark:text-slate-500 dark:hover:text-indigo-400 transition-opacity"
+            className="opacity-0 group-hover:opacity-100 focus:opacity-100 self-end inline-flex items-center gap-1 text-[10px] font-medium text-[var(--fs-subtle)] hover:text-[var(--fs-accent-ink)]"
             title="Attach a Doc inside this cell"
           >
-            <FileText className="w-3 h-3" />
+            <FileText className="w-2.5 h-2.5" />
             <span>+ Doc</span>
           </button>
         ) : null}
@@ -1413,6 +1415,57 @@ export default function App() {
     () => workbook.sheets.find((s) => s.id === workbook.activeSheetId) || workbook.sheets[0],
     [workbook]
   );
+
+  // View Mode: 'sheet' | 'split' | 'doc' (keeps Sheet/Split/Doc switcher silky & instant)
+  const [viewMode, setViewMode] = useState(() => (activeSheet?.type === 'doc' ? 'doc' : 'sheet'));
+  const [lastGridId, setLastGridId] = useState(() => (workbook.sheets.find((s) => s.type === 'grid')?.id || ''));
+  const [lastDocId, setLastDocId] = useState(() => (workbook.sheets.find((s) => s.type === 'doc')?.id || ''));
+
+  useEffect(() => {
+    if (!activeSheet) return;
+    if (activeSheet.type === 'grid') setLastGridId(activeSheet.id);
+    if (activeSheet.type === 'doc') setLastDocId(activeSheet.id);
+  }, [activeSheet?.id, activeSheet?.type]);
+
+  const activeDocSheet = useMemo(() => {
+    if (activeSheet?.type === 'doc') return activeSheet;
+    return (
+      workbook.sheets.find((s) => s.id === lastDocId && s.type === 'doc') ||
+      workbook.sheets.find((s) => s.type === 'doc') ||
+      null
+    );
+  }, [activeSheet, workbook.sheets, lastDocId]);
+
+  const activeGridSheet = useMemo(() => {
+    if (activeSheet?.type === 'grid') return activeSheet;
+    return (
+      workbook.sheets.find((s) => s.id === lastGridId && s.type === 'grid') ||
+      workbook.sheets.find((s) => s.type === 'grid') ||
+      null
+    );
+  }, [activeSheet, workbook.sheets, lastGridId]);
+
+  const handleSwitchViewMode = useCallback((mode) => {
+    setViewMode(mode);
+    setIsEditing(false);
+    if (mode === 'sheet' && activeSheet?.type !== 'grid') {
+      const target = workbook.sheets.find((s) => s.id === lastGridId && s.type === 'grid') || workbook.sheets.find((s) => s.type === 'grid');
+      if (target) {
+        setWorkbook((prev) => ({ ...prev, activeSheetId: target.id }));
+        setSelected({ r: 0, c: 0 });
+      }
+    } else if (mode === 'split' && activeSheet?.type !== 'grid') {
+      const target = workbook.sheets.find((s) => s.id === lastGridId && s.type === 'grid') || workbook.sheets.find((s) => s.type === 'grid');
+      if (target) {
+        setWorkbook((prev) => ({ ...prev, activeSheetId: target.id }));
+      }
+    } else if (mode === 'doc' && activeSheet?.type !== 'doc') {
+      const target = workbook.sheets.find((s) => s.id === lastDocId && s.type === 'doc') || workbook.sheets.find((s) => s.type === 'doc');
+      if (target) {
+        setWorkbook((prev) => ({ ...prev, activeSheetId: target.id }));
+      }
+    }
+  }, [activeSheet?.type, workbook.sheets, lastGridId, lastDocId]);
 
   // Mutation helper with Undo/Redo
   const commitWorkbook = useCallback((updater) => {
@@ -1885,9 +1938,12 @@ export default function App() {
       activeSheetId: id,
       sheets: [...prev.sheets, newSheet]
     }));
+    if (viewMode !== 'split') {
+      setViewMode(type === 'doc' ? 'doc' : 'sheet');
+    }
     setSelected({ r: 0, c: 0 });
     setIsEditing(false);
-    showToast(`Created new ${type === 'doc' ? 'Doc' : 'FlexGrid'} tab`);
+    showToast(`Created new ${type === 'doc' ? 'Doc' : 'Sheet'} tab`);
   };
 
   const deleteSheet = (id) => {
@@ -1975,7 +2031,8 @@ export default function App() {
         { id: newId, name: `${activeSheet.name} (Doc)`, type: 'doc', docBlocks: blocks }
       ]
     }));
-    showToast(`Remixed "${activeSheet.name}" into a Doc tab!`);
+    if (viewMode === 'sheet') setViewMode('doc');
+    showToast(`Remixed "${activeSheet.name}" into a Doc tab`);
   };
 
   const remixDocToSheet = () => {
@@ -2030,9 +2087,10 @@ export default function App() {
         }
       ]
     }));
+    if (viewMode === 'doc') setViewMode('sheet');
     setSelected({ r: 0, c: 0 });
     setIsEditing(false);
-    showToast(`Remixed "${activeSheet.name}" into an Excel sheet!`);
+    showToast(`Remixed "${activeSheet.name}" into a Sheet`);
   };
 
   const duplicateActiveSheet = () => {
@@ -2049,16 +2107,27 @@ export default function App() {
     showToast(`Duplicated "${activeSheet.name}" for remixing!`);
   };
 
-  // Doc Sheet Block helpers
-  const updateDocBlock = (blockId, patch) => {
-    updateActiveSheet((sheet) => ({
+  // Doc Sheet Block helpers (targets activeDocSheet cleanly in both Doc and Split views)
+  const updateSheetById = useCallback((sheetId, updater) => {
+    commitWorkbook((prev) => ({
+      ...prev,
+      sheets: prev.sheets.map((s) => (s.id === sheetId ? updater(s) : s))
+    }));
+  }, [commitWorkbook]);
+
+  const targetDocSheetId = activeDocSheet?.id || activeSheet?.id;
+
+  const updateDocBlock = (blockId, patch, sheetId = targetDocSheetId) => {
+    if (!sheetId) return;
+    updateSheetById(sheetId, (sheet) => ({
       ...sheet,
       docBlocks: (sheet.docBlocks || []).map((b) => (b.id === blockId ? { ...b, ...patch } : b))
     }));
   };
 
-  const moveDocBlock = (blockId, direction) => {
-    updateActiveSheet((sheet) => {
+  const moveDocBlock = (blockId, direction, sheetId = targetDocSheetId) => {
+    if (!sheetId) return;
+    updateSheetById(sheetId, (sheet) => {
       const blocks = [...(sheet.docBlocks || [])];
       const idx = blocks.findIndex((b) => b.id === blockId);
       const target = idx + direction;
@@ -2068,8 +2137,9 @@ export default function App() {
     });
   };
 
-  const insertDocBlockAfter = (blockId, type = 'p') => {
-    updateActiveSheet((sheet) => {
+  const insertDocBlockAfter = (blockId, type = 'p', sheetId = targetDocSheetId) => {
+    if (!sheetId) return;
+    updateSheetById(sheetId, (sheet) => {
       const blocks = [...(sheet.docBlocks || [])];
       const idx = blocks.findIndex((b) => b.id === blockId);
       const newBlk = { id: `blk-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, type, text: '', checked: false };
@@ -2111,25 +2181,28 @@ export default function App() {
       activeSheetId: newId,
       sheets: [...prev.sheets, { id: newId, name: title.slice(0, 24), type: 'doc', docBlocks: blocks }]
     }));
+    if (viewMode === 'sheet') setViewMode('doc');
     setDocDrawerCell(null);
-    showToast(`Promoted "${title}" to a Doc tab!`);
+    showToast(`Promoted "${title}" to a Doc tab`);
   };
 
-  const addDocBlock = (type) => {
+  const addDocBlock = (type, sheetId = targetDocSheetId) => {
+    if (!sheetId) return;
     const newBlock = {
       id: `blk-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       type,
       text: '',
       checked: false
     };
-    updateActiveSheet((sheet) => ({
+    updateSheetById(sheetId, (sheet) => ({
       ...sheet,
       docBlocks: [...(sheet.docBlocks || []), newBlock]
     }));
   };
 
-  const deleteDocBlock = (blockId) => {
-    updateActiveSheet((sheet) => ({
+  const deleteDocBlock = (blockId, sheetId = targetDocSheetId) => {
+    if (!sheetId) return;
+    updateSheetById(sheetId, (sheet) => ({
       ...sheet,
       docBlocks: (sheet.docBlocks || []).filter((b) => b.id !== blockId)
     }));
@@ -2467,78 +2540,610 @@ export default function App() {
   }, [activeSheet, selected.c]);
 
   const docWordCount = useMemo(() => {
-    if (!activeSheet || activeSheet.type !== 'doc') return 0;
-    return (activeSheet.docBlocks || [])
+    const target = viewMode === 'split' ? activeDocSheet : (activeSheet?.type === 'doc' ? activeSheet : activeDocSheet);
+    if (!target || target.type !== 'doc') return 0;
+    return (target.docBlocks || [])
       .map((b) => (b.text || '').trim())
       .filter(Boolean)
       .join(' ')
       .split(/\s+/)
       .filter(Boolean).length;
-  }, [activeSheet]);
+  }, [activeSheet, activeDocSheet, viewMode]);
+
+  const docBlockCount = (target) => (target?.docBlocks || []).length;
+
+  const renderGridPane = (sheet, compactSplit = false) => {
+    if (!sheet) {
+      return (
+        <div className="flex-1 flex flex-col items-center justify-center p-10 text-center gap-4 bg-[var(--fs-canvas)]">
+          <div className="w-10 h-10 rounded-lg border border-[var(--fs-border)] bg-[var(--fs-surface)] flex items-center justify-center text-[var(--fs-muted)]">
+            <Table2 className="w-5 h-5" />
+          </div>
+          <div className="space-y-1">
+            <p className="text-sm font-medium text-[var(--fs-ink)]">No spreadsheet tab yet</p>
+            <p className="text-xs text-[var(--fs-muted)]">Create a blank grid or convert the current doc into rows.</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => addNewSheet('grid')}
+              className="fs-primary-btn px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5"
+            >
+              <Plus className="w-3.5 h-3.5" /> New Sheet
+            </button>
+            {activeDocSheet && (
+              <button
+                type="button"
+                onClick={remixDocToSheet}
+                className="fs-btn-outline px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5"
+              >
+                <ArrowRightLeft className="w-3.5 h-3.5" /> Remix Doc → Sheet
+              </button>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div
+        key={sheet.id}
+        className="flex-1 min-w-0 overflow-auto bg-[var(--fs-surface)] flex flex-col"
+      >
+        <div className="flex-1 overflow-auto">
+          <table className="border-collapse min-w-full" style={{ tableLayout: 'fixed' }}>
+            <thead className="sticky top-0 z-20">
+              <tr>
+                <th className="w-10 min-w-[40px] bg-[var(--fs-chrome)] border-b border-r border-[var(--fs-border)] px-1.5 py-2 text-[10px] font-mono font-medium text-center text-[var(--fs-subtle)] tabular-nums">
+                  #
+                </th>
+                {Array.from({ length: sheet.colCount }, (_, c) => {
+                  const colLetter = colIndexToLetter(c);
+                  const customName = sheet.colHeaders?.[c];
+                  const isColActive = selected.c === c;
+                  return (
+                    <th
+                      key={c}
+                      style={{
+                        width: `${computedColWidths[c] || 180}px`,
+                        boxShadow: isColActive ? 'inset 0 -2px 0 0 var(--fs-accent)' : undefined,
+                        backgroundColor: isColActive ? 'var(--fs-accent-soft)' : 'var(--fs-chrome)'
+                      }}
+                      className="border-b border-r border-[var(--fs-border)] px-2.5 py-1.5 text-left text-[12px] font-medium group relative transition-colors"
+                    >
+                      {editingColIdx === c ? (
+                        <input
+                          type="text"
+                          autoFocus
+                          value={editingColName}
+                          onChange={(e) => setEditingColName(e.target.value)}
+                          onBlur={() => {
+                            updateActiveSheet((s) => ({
+                              ...s,
+                              colHeaders: { ...s.colHeaders, [c]: editingColName.trim() }
+                            }));
+                            setEditingColIdx(null);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') e.currentTarget.blur();
+                            if (e.key === 'Escape') setEditingColIdx(null);
+                          }}
+                          className="fs-input w-full rounded px-1.5 py-0.5 text-xs"
+                        />
+                      ) : (
+                        <div className="flex items-center justify-between gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingColIdx(c);
+                              setEditingColName(customName || '');
+                            }}
+                            className={`truncate text-left flex items-center gap-1.5 ${
+                              isColActive ? 'text-[var(--fs-ink)]' : 'text-[var(--fs-muted)] hover:text-[var(--fs-ink)]'
+                            }`}
+                            title="Click to rename column header"
+                          >
+                            <span
+                              className={`font-mono text-[10px] font-semibold tabular-nums px-1 py-[1px] rounded ${
+                                isColActive
+                                  ? 'text-[var(--fs-accent-ink)]'
+                                  : 'text-[var(--fs-subtle)] bg-[var(--fs-hover)]'
+                              }`}
+                            >
+                              {colLetter}
+                            </span>
+                            <span className="truncate font-medium">
+                              {customName || (compactSplit ? colLetter : `Column ${colLetter}`)}
+                            </span>
+                          </button>
+                          <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => sortByColumn(c)}
+                              className="p-0.5 rounded hover:bg-[var(--fs-hover)] text-[var(--fs-subtle)] hover:text-[var(--fs-ink)]"
+                              title="Sort column A → Z"
+                            >
+                              <ArrowUpDown className="w-3 h-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => deleteColumn(c)}
+                              className="p-0.5 rounded hover:bg-rose-500/10 text-[var(--fs-subtle)] hover:text-rose-500"
+                              title="Delete column"
+                            >
+                              <Trash2 className="w-3 h-3" />
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </th>
+                  );
+                })}
+                <th className="w-9 min-w-[36px] bg-[var(--fs-chrome)] border-b border-[var(--fs-border)] p-1 text-center">
+                  <button
+                    type="button"
+                    onClick={() => addColumns(1)}
+                    className="w-6 h-6 rounded hover:bg-[var(--fs-hover)] text-[var(--fs-subtle)] hover:text-[var(--fs-ink)] inline-flex items-center justify-center"
+                    title="Add column"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {visibleRowIndices.map((r) => {
+                const isRowActive = selected.r === r;
+                return (
+                  <tr key={r} className="group/row">
+                    <td
+                      style={{
+                        backgroundColor: isRowActive ? 'var(--fs-accent-soft)' : 'var(--fs-chrome)'
+                      }}
+                      className="border-b border-r border-[var(--fs-border)] px-1 py-1.5 text-center align-top transition-colors"
+                    >
+                      <div className="flex flex-col items-center gap-0.5">
+                        <span
+                          className={`text-[11px] font-mono tabular-nums leading-[19px] ${
+                            isRowActive ? 'text-[var(--fs-accent-ink)] font-semibold' : 'text-[var(--fs-subtle)]'
+                          }`}
+                        >
+                          {r + 1}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => deleteRow(r)}
+                          className="opacity-0 group-hover/row:opacity-100 p-0.5 rounded hover:bg-rose-500/10 text-[var(--fs-subtle)] hover:text-rose-500 transition-opacity"
+                          title="Delete row"
+                        >
+                          <Trash2 className="w-2.5 h-2.5" />
+                        </button>
+                      </div>
+                    </td>
+                    {Array.from({ length: sheet.colCount }, (_, c) => {
+                      const cell = sheet.cells[cellKey(r, c)];
+                      const displayValue = evaluateCellValue(cell?.value ?? '', sheet.cells);
+                      const isSel = selected.r === r && selected.c === c;
+                      return (
+                        <AutoExpandCell
+                          key={c}
+                          r={r}
+                          c={c}
+                          cell={cell}
+                          displayValue={displayValue}
+                          isSelected={isSel}
+                          isEditing={isSel && isEditing}
+                          density={density}
+                          darkMode={darkMode}
+                          onSelect={(rr, cc) => {
+                            if (selected.r === rr && selected.c === cc) {
+                              setIsEditing(true);
+                            } else {
+                              setSelected({ r: rr, c: cc });
+                              setIsEditing(false);
+                            }
+                          }}
+                          onStartEdit={(rr, cc) => {
+                            setSelected({ r: rr, c: cc });
+                            setIsEditing(true);
+                          }}
+                          onChange={(rr, cc, val) => updateCell(rr, cc, { value: val })}
+                          onKeyDown={handleCellKeyDown}
+                          onOpenDoc={(rr, cc) => setDocDrawerCell({ r: rr, c: cc })}
+                        />
+                      );
+                    })}
+                    <td className="border-b border-[var(--fs-border)] bg-[var(--fs-chrome)]/40" />
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Quiet Grid Status & Quick Expand Strip */}
+        <div className="bg-[var(--fs-chrome)] border-t border-[var(--fs-border)] px-3 py-1.5 flex items-center justify-between gap-2 flex-wrap shrink-0">
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => addRows(1)}
+              className="fs-btn-outline inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium"
+            >
+              <Plus className="w-3 h-3" /> Row
+            </button>
+            <button
+              type="button"
+              onClick={() => addRows(10)}
+              className="fs-btn-subtle inline-flex items-center px-2 py-1 rounded text-[11px] font-medium"
+            >
+              +10 Rows
+            </button>
+            <button
+              type="button"
+              onClick={() => addColumns(1)}
+              className="fs-btn-outline inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium"
+            >
+              <Plus className="w-3 h-3" /> Col
+            </button>
+          </div>
+          <div className="flex items-center gap-3 flex-wrap text-[11px] text-[var(--fs-subtle)] font-mono tabular-nums">
+            {activeColStats && activeColStats.filled > 0 && (
+              <div className="inline-flex items-center gap-2 text-[var(--fs-muted)]">
+                <span className="text-[var(--fs-accent-ink)] font-medium">{activeColStats.colLetter}</span>
+                <span>{activeColStats.filled} filled</span>
+                {activeColStats.numCount > 0 && (
+                  <>
+                    <span className="text-[var(--fs-border-strong)]">·</span>
+                    <span>Sum {activeColStats.sum}</span>
+                    <span className="text-[var(--fs-border-strong)]">·</span>
+                    <span>Avg {activeColStats.avg}</span>
+                  </>
+                )}
+              </div>
+            )}
+            <span>
+              {sheet.rowCount}×{sheet.colCount}
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const renderDocPane = (sheet, isSplitPane = false) => {
+    if (!sheet) {
+      return (
+        <div className="flex-1 flex flex-col items-center justify-center p-10 text-center gap-4 bg-[var(--fs-canvas)]">
+          <div className="w-10 h-10 rounded-lg border border-[var(--fs-border)] bg-[var(--fs-surface)] flex items-center justify-center text-[var(--fs-muted)]">
+            <FileText className="w-5 h-5" />
+          </div>
+          <div className="space-y-1">
+            <p className="text-sm font-medium text-[var(--fs-ink)]">No Doc tab yet</p>
+            <p className="text-xs text-[var(--fs-muted)] max-w-[280px]">
+              Pair a calm 68ch writing document alongside your spreadsheet.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 flex-wrap justify-center">
+            <button
+              type="button"
+              onClick={() => addNewSheet('doc')}
+              className="fs-primary-btn px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5"
+            >
+              <Plus className="w-3.5 h-3.5" /> New Doc
+            </button>
+            {activeGridSheet && (
+              <button
+                type="button"
+                onClick={remixSheetToDoc}
+                className="fs-btn-outline px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5"
+              >
+                <ArrowRightLeft className="w-3.5 h-3.5" /> Remix Sheet → Doc
+              </button>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    const blocks = sheet.docBlocks || [];
+    const wordCount = blocks
+      .map((b) => (b.text || '').trim())
+      .filter(Boolean)
+      .join(' ')
+      .split(/\s+/)
+      .filter(Boolean).length;
+
+    return (
+      <div
+        key={sheet.id}
+        className={`flex-1 min-w-0 overflow-auto bg-[var(--fs-canvas)] ${isSplitPane ? '' : 'py-6 sm:py-10 px-4 sm:px-6'}`}
+      >
+        <div
+          className={`fs-doc-measure mx-auto select-text ${
+            isSplitPane
+              ? 'min-h-full bg-[var(--fs-surface)] px-6 sm:px-8 py-6'
+              : 'bg-[var(--fs-surface)] border border-[var(--fs-border)] rounded-xl px-6 sm:px-12 py-8 sm:py-12 min-h-[calc(100vh-14rem)]'
+          }`}
+        >
+          {/* Minimal Doc Meta & Block Toolbar */}
+          <div className="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-[var(--fs-border)] flex-wrap">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--fs-muted)] truncate">
+                <FileText className="w-3.5 h-3.5 text-[var(--fs-accent-ink)] shrink-0" />
+                <span className="text-[var(--fs-ink)] truncate">{sheet.name}</span>
+              </span>
+              <span className="text-[var(--fs-border-strong)]">·</span>
+              <span className="text-[11px] font-mono tabular-nums text-[var(--fs-subtle)] whitespace-nowrap">
+                {wordCount} words
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                if (activeSheet?.id !== sheet.id) {
+                  setWorkbook((prev) => ({ ...prev, activeSheetId: sheet.id }));
+                }
+                const cells = {};
+                blocks.filter((b) => b.type !== 'divider').forEach((b, r) => {
+                  const typeLabel =
+                    b.type === 'h1' ? 'Heading 1' :
+                    b.type === 'h2' ? 'Heading 2' :
+                    b.type === 'todo' ? 'Checklist' :
+                    b.type === 'bullet' ? 'Bullet' :
+                    b.type === 'code' ? 'Code' :
+                    b.type === 'callout' ? 'Callout' :
+                    b.type === 'quote' ? 'Quote' : 'Note';
+                  cells[cellKey(r, 0)] = {
+                    value: typeLabel,
+                    bold: b.type === 'h1' || b.type === 'h2',
+                    bg: b.type === 'h1' ? '#CCFBF1' : b.type === 'callout' ? '#FEF3C7' : ''
+                  };
+                  cells[cellKey(r, 1)] = {
+                    value: b.text || '',
+                    bold: b.type === 'h1' || b.type === 'h2',
+                    italic: b.type === 'quote'
+                  };
+                  if (b.type === 'todo') {
+                    cells[cellKey(r, 2)] = {
+                      value: b.checked ? '✓ Done' : '⏳ To Do',
+                      bold: true,
+                      align: 'center',
+                      bg: b.checked ? '#DCFCE7' : '#FEF3C7',
+                      color: b.checked ? '#166534' : '#92400E'
+                    };
+                  }
+                });
+                const newId = `sheet-${Date.now()}`;
+                commitWorkbook((prev) => ({
+                  ...prev,
+                  activeSheetId: newId,
+                  sheets: [
+                    ...prev.sheets,
+                    {
+                      id: newId,
+                      name: `${sheet.name} (Sheet)`,
+                      type: 'grid',
+                      rowCount: Math.max(10, blocks.length + 3),
+                      colCount: 5,
+                      colHeaders: { 0: 'Type', 1: 'Content', 2: 'Status', 3: 'Owner', 4: 'Notes' },
+                      colWidths: {},
+                      cells
+                    }
+                  ]
+                }));
+                if (viewMode === 'doc') setViewMode('sheet');
+                setSelected({ r: 0, c: 0 });
+                setIsEditing(false);
+                showToast(`Remixed "${sheet.name}" into a Sheet`);
+              }}
+              className="fs-btn-outline inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap"
+              title="Convert this Doc into spreadsheet rows"
+            >
+              <ArrowRightLeft className="w-3 h-3" />
+              <span>Remix → Sheet</span>
+            </button>
+          </div>
+
+          {/* Calm Block Insert Bar */}
+          <div className="flex items-center gap-0.5 flex-wrap mb-8 pb-3 border-b border-[var(--fs-border)]/70">
+            {[
+              { type: 'h1', label: 'H1', icon: Heading1 },
+              { type: 'h2', label: 'H2', icon: Heading2 },
+              { type: 'p', label: 'Text', icon: Type },
+              { type: 'bullet', label: 'List', icon: List },
+              { type: 'todo', label: 'Task', icon: CheckSquare },
+              { type: 'quote', label: 'Quote', icon: Quote },
+              { type: 'callout', label: 'Note', icon: Sparkles },
+              { type: 'code', label: 'Code', icon: Code2 },
+              { type: 'divider', label: 'Rule', icon: Minus }
+            ].map(({ type, label, icon: Icon }) => (
+              <button
+                key={type}
+                type="button"
+                onClick={() => addDocBlock(type, sheet.id)}
+                className="fs-btn-subtle inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium"
+                title={`Add ${label} block`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Editorial Blocks */}
+          <div className="space-y-2.5">
+            {blocks.map((block, bIdx, allBlocks) => (
+              <div key={block.id} className="group flex items-start gap-2">
+                {block.type === 'todo' && (
+                  <button
+                    type="button"
+                    onClick={() => updateDocBlock(block.id, { checked: !block.checked }, sheet.id)}
+                    className={`mt-[7px] shrink-0 transition-colors ${
+                      block.checked ? 'text-[var(--fs-accent)]' : 'text-[var(--fs-subtle)] hover:text-[var(--fs-ink)]'
+                    }`}
+                  >
+                    {block.checked ? <CheckSquare className="w-4 h-4" /> : <Square className="w-4 h-4" />}
+                  </button>
+                )}
+                {block.type === 'bullet' && (
+                  <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--fs-subtle)] shrink-0 ml-1" />
+                )}
+                {block.type === 'divider' ? (
+                  <div className="flex-1 py-4">
+                    <hr className="border-[var(--fs-border)]" />
+                  </div>
+                ) : (
+                  <textarea
+                    ref={(el) => {
+                      if (el) {
+                        el.style.height = 'auto';
+                        el.style.height = `${el.scrollHeight}px`;
+                      }
+                    }}
+                    rows={1}
+                    value={block.text}
+                    onChange={(e) => {
+                      e.target.style.height = 'auto';
+                      e.target.style.height = `${e.target.scrollHeight}px`;
+                      updateDocBlock(block.id, { text: e.target.value }, sheet.id);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && !e.shiftKey && (block.type === 'todo' || block.type === 'bullet')) {
+                        e.preventDefault();
+                        insertDocBlockAfter(block.id, block.type, sheet.id);
+                      }
+                    }}
+                    placeholder={
+                      block.type === 'h1' ? 'Document title...' :
+                      block.type === 'h2' ? 'Section heading...' :
+                      block.type === 'todo' ? 'Action item...' :
+                      block.type === 'code' ? '// Code snippet...' :
+                      block.type === 'quote' ? 'Quote...' :
+                      block.type === 'callout' ? 'Callout note...' :
+                      'Write something...'
+                    }
+                    className={`w-full bg-transparent outline-none resize-none overflow-hidden rounded-md px-1.5 py-1 transition-colors placeholder:text-[var(--fs-subtle)]/70 ${
+                      block.type === 'h1'
+                        ? 'text-[1.85rem] leading-[1.2] font-semibold tracking-[-0.025em] text-[var(--fs-ink)] mb-1'
+                        : block.type === 'h2'
+                        ? 'text-[1.2rem] leading-[1.35] font-semibold tracking-[-0.015em] text-[var(--fs-ink)] mt-4'
+                        : block.type === 'quote'
+                        ? 'border-l-2 border-[var(--fs-accent)] rounded-l-none pl-4 py-1.5 italic text-[15px] leading-[1.65] text-[var(--fs-muted)] my-1'
+                        : block.type === 'callout'
+                        ? 'bg-[var(--fs-chrome)] border border-[var(--fs-border)] rounded-lg px-3.5 py-2.5 text-[14px] leading-[1.6] text-[var(--fs-ink)] my-1'
+                        : block.type === 'code'
+                        ? 'font-mono text-[13px] leading-[1.6] bg-[var(--fs-chrome)] border border-[var(--fs-border)] rounded-lg px-3.5 py-3 text-[var(--fs-ink)] my-1'
+                        : block.type === 'todo' && block.checked
+                        ? 'text-[15px] leading-[1.65] text-[var(--fs-subtle)] line-through'
+                        : 'text-[15px] leading-[1.7] text-[var(--fs-ink)]/90'
+                    }`}
+                    style={{ minHeight: block.type === 'h1' ? '44px' : '30px' }}
+                  />
+                )}
+                <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity shrink-0 pt-1">
+                  <button
+                    type="button"
+                    disabled={bIdx === 0}
+                    onClick={() => moveDocBlock(block.id, -1, sheet.id)}
+                    className="p-1 rounded hover:bg-[var(--fs-hover)] disabled:opacity-20 text-[var(--fs-subtle)] hover:text-[var(--fs-ink)]"
+                    title="Move up"
+                  >
+                    <ArrowUp className="w-3 h-3" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={bIdx === allBlocks.length - 1}
+                    onClick={() => moveDocBlock(block.id, 1, sheet.id)}
+                    className="p-1 rounded hover:bg-[var(--fs-hover)] disabled:opacity-20 text-[var(--fs-subtle)] hover:text-[var(--fs-ink)]"
+                    title="Move down"
+                  >
+                    <ArrowDown className="w-3 h-3" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => deleteDocBlock(block.id, sheet.id)}
+                    className="p-1 rounded hover:bg-rose-500/10 text-[var(--fs-subtle)] hover:text-rose-500"
+                    title="Delete block"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => addDocBlock('p', sheet.id)}
+            className="mt-6 text-xs text-[var(--fs-subtle)] hover:text-[var(--fs-ink)] inline-flex items-center gap-1 px-1.5 py-1 rounded hover:bg-[var(--fs-hover)]"
+          >
+            <Plus className="w-3.5 h-3.5" /> Add block
+          </button>
+        </div>
+      </div>
+    );
+  };
 
   if (showHomeHub) {
     return (
-      <div className="min-h-screen w-full flex flex-col bg-gradient-to-b from-indigo-50/70 via-slate-50 to-slate-100 text-slate-900 dark:from-indigo-950/30 dark:via-slate-950 dark:to-slate-950 dark:text-slate-100 transition-colors duration-300">
-        <div className="h-[3px] w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 shrink-0" />
-        <header className="sticky top-0 z-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between">
+      <div className="min-h-screen w-full flex flex-col bg-[var(--fs-canvas)] text-[var(--fs-ink)]">
+        <header className="h-12 sticky top-0 z-20 bg-[var(--fs-chrome)] border-b border-[var(--fs-border)] px-4 sm:px-6 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <img src="/logo.svg" alt="FlexSheet Docs Logo" className="w-9 h-9 rounded-xl shadow-sm shrink-0" />
-            <div>
-              <h1 className="font-bold text-base sm:text-lg leading-tight tracking-tight">FlexSheet Docs</h1>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">Create Excel, write Docs, or mix & remix both</p>
-            </div>
+            <img src="/logo.svg" alt="FlexSheet Docs Logo" className="w-7 h-7 rounded-md shrink-0" />
+            <span className="font-semibold text-sm tracking-[-0.015em]">FlexSheet Docs</span>
           </div>
           <button
             type="button"
             onClick={() => setDarkMode((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white/90 hover:bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:border-slate-700 shadow-sm transition-colors"
+            className="fs-btn-subtle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium"
+            aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
-            {darkMode ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-slate-600" />}
+            {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             <span>{darkMode ? 'Light' : 'Dark'}</span>
           </button>
         </header>
 
-        <main className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:22px_22px]">
-          <div className="w-full max-w-4xl space-y-8">
-            <div className="text-center space-y-3 fs-animate-fade-up">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/80 dark:border-indigo-800 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Auto-Saves in Your Browser • Zero Backend Needed</span>
+        <main className="flex-1 flex items-center justify-center p-6 sm:p-10">
+          <div className="w-full max-w-3xl space-y-10 fs-animate-fade-up">
+            <div className="space-y-2.5">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono text-[var(--fs-muted)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--fs-accent)]" />
+                <span>Local-first · Auto-saves in browser · Zero backend</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-violet-900 dark:from-white dark:via-indigo-200 dark:to-violet-200 bg-clip-text text-transparent">
-                What would you like to create?
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-                Start fresh with a blank Excel spreadsheet, write a rich Document, or mix both and remix between them in one click.
+              <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--fs-ink)] leading-tight">
+                Spreadsheets and Docs,<br className="hidden sm:block" /> in one calm workspace.
+              </h1>
+              <p className="text-[15px] text-[var(--fs-muted)] max-w-[54ch] leading-relaxed">
+                Work inside auto-expanding formula grids, write in a focused 68ch doc canvas, or pair both side-by-side and remix between them.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <button
                 type="button"
                 onClick={() => {
                   commitWorkbook(createBlankWorkbook());
+                  setViewMode('sheet');
                   setSelected({ r: 0, c: 0 });
                   setIsEditing(false);
                   setShowHomeHub(false);
-                  showToast('Started blank Excel sheet');
+                  showToast('Started blank spreadsheet');
                 }}
-                className="fs-animate-fade-up [animation-delay:60ms] group relative overflow-hidden p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm hover:shadow-xl hover:-translate-y-1 active:scale-[0.99] text-left transition-all duration-200 flex flex-col justify-between gap-4"
+                className="group p-5 rounded-lg bg-[var(--fs-surface)] border border-[var(--fs-border)] hover:border-[var(--fs-accent)] text-left transition-colors flex flex-col justify-between gap-6"
               >
-                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 to-blue-500 opacity-80 group-hover:opacity-100 transition-opacity" />
                 <div className="space-y-3">
-                  <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-200">
-                    <Table2 className="w-5 h-5" />
+                  <div className="w-8 h-8 rounded-md bg-[var(--fs-chrome)] border border-[var(--fs-border)] flex items-center justify-center text-[var(--fs-muted)] group-hover:text-[var(--fs-accent-ink)] group-hover:border-[var(--fs-accent)]/40 transition-colors">
+                    <Table2 className="w-4 h-4" />
                   </div>
-                  <div>
-                    <div className="font-bold text-base">New Blank Excel</div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                      Empty grid with formulas, auto-expanding cells, and + Doc inside any cell.
-                    </div>
+                  <div className="space-y-1">
+                    <div className="font-semibold text-sm text-[var(--fs-ink)]">Blank Sheet</div>
+                    <p className="text-xs text-[var(--fs-muted)] leading-relaxed">
+                      Auto-expanding grid with formulas, slash commands, and nested cell docs.
+                    </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center self-start text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-0.5 rounded-full">
-                  Σ Formulas + Cell Docs
+                <span className="font-mono text-[11px] text-[var(--fs-subtle)] group-hover:text-[var(--fs-accent-ink)]">
+                  =SUM · /commands →
                 </span>
               </button>
 
@@ -2562,25 +3167,25 @@ export default function App() {
                       }
                     ]
                   });
+                  setViewMode('doc');
                   setShowHomeHub(false);
-                  showToast('Started blank Doc');
+                  showToast('Started blank doc');
                 }}
-                className="fs-animate-fade-up [animation-delay:140ms] group relative overflow-hidden p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-violet-400 dark:hover:border-violet-500 shadow-sm hover:shadow-xl hover:-translate-y-1 active:scale-[0.99] text-left transition-all duration-200 flex flex-col justify-between gap-4"
+                className="group p-5 rounded-lg bg-[var(--fs-surface)] border border-[var(--fs-border)] hover:border-[var(--fs-accent)] text-left transition-colors flex flex-col justify-between gap-6"
               >
-                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-violet-500 to-purple-500 opacity-80 group-hover:opacity-100 transition-opacity" />
                 <div className="space-y-3">
-                  <div className="w-11 h-11 rounded-xl bg-violet-50 dark:bg-violet-950/70 text-violet-600 dark:text-violet-400 flex items-center justify-center group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-200">
-                    <FileText className="w-5 h-5" />
+                  <div className="w-8 h-8 rounded-md bg-[var(--fs-chrome)] border border-[var(--fs-border)] flex items-center justify-center text-[var(--fs-muted)] group-hover:text-[var(--fs-accent-ink)] group-hover:border-[var(--fs-accent)]/40 transition-colors">
+                    <FileText className="w-4 h-4" />
                   </div>
-                  <div>
-                    <div className="font-bold text-base">New Rich Doc</div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                      Write headings, checklists, and notes — then 1-click Remix → Excel anytime.
-                    </div>
+                  <div className="space-y-1">
+                    <div className="font-semibold text-sm text-[var(--fs-ink)]">Rich Doc</div>
+                    <p className="text-xs text-[var(--fs-muted)] leading-relaxed">
+                      Focused 68ch writing surface with headings, tasks, code, and callouts.
+                    </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center self-start text-[11px] font-semibold text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-950/60 px-2.5 py-0.5 rounded-full">
-                  Headings + Checklists
+                <span className="font-mono text-[11px] text-[var(--fs-subtle)] group-hover:text-[var(--fs-accent-ink)]">
+                  68ch measure →
                 </span>
               </button>
 
@@ -2613,38 +3218,42 @@ export default function App() {
                       }
                     ]
                   });
+                  setViewMode('split');
                   setSelected({ r: 0, c: 0 });
                   setIsEditing(false);
                   setShowHomeHub(false);
-                  showToast('Started Excel + Doc mix');
+                  showToast('Started Sheet + Doc split view');
                 }}
-                className="fs-animate-fade-up [animation-delay:220ms] group relative overflow-hidden p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 shadow-sm hover:shadow-xl hover:-translate-y-1 active:scale-[0.99] text-left transition-all duration-200 flex flex-col justify-between gap-4"
+                className="group p-5 rounded-lg bg-[var(--fs-surface)] border border-[var(--fs-border)] hover:border-[var(--fs-accent)] text-left transition-colors flex flex-col justify-between gap-6"
               >
-                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500 opacity-80 group-hover:opacity-100 transition-opacity" />
                 <div className="space-y-3">
-                  <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-200">
-                    <ArrowRightLeft className="w-5 h-5" />
+                  <div className="w-8 h-8 rounded-md bg-[var(--fs-accent-soft)] border border-[var(--fs-accent)]/25 flex items-center justify-center text-[var(--fs-accent-ink)]">
+                    <Columns className="w-4 h-4" />
                   </div>
-                  <div>
-                    <div className="font-bold text-base">Mix Excel + Docs</div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                      Start with both an Excel tab and a Doc tab, and remix between them freely.
-                    </div>
+                  <div className="space-y-1">
+                    <div className="font-semibold text-sm text-[var(--fs-ink)]">Split Workspace</div>
+                    <p className="text-xs text-[var(--fs-muted)] leading-relaxed">
+                      Edit a spreadsheet and paired document side-by-side with 2-way remixing.
+                    </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center self-start text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full">
-                  2-Way Sheet ↔ Doc Remix
+                <span className="font-mono text-[11px] text-[var(--fs-accent-ink)]">
+                  Sheet ↔ Doc →
                 </span>
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[var(--fs-border)]">
               <button
                 type="button"
-                onClick={() => setShowHomeHub(false)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 transition-colors"
+                onClick={() => {
+                  setViewMode(activeSheet?.type === 'doc' ? 'doc' : 'sheet');
+                  setShowHomeHub(false);
+                }}
+                className="fs-primary-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-medium"
               >
-                <FolderOpen className="w-3.5 h-3.5" /> Continue Last Workspace ({workbook.title})
+                <FolderOpen className="w-3.5 h-3.5" />
+                <span>Continue “{workbook.title}”</span>
               </button>
               <button
                 type="button"
@@ -2653,7 +3262,7 @@ export default function App() {
                   setShareTab('import');
                   setShowShareModal(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors"
+                className="fs-btn-outline inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium"
               >
                 <Share2 className="w-3.5 h-3.5" /> Open Shared Link
               </button>
@@ -2663,7 +3272,7 @@ export default function App() {
                   setShowHomeHub(false);
                   setShowExportModal(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors"
+                className="fs-btn-outline inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium"
               >
                 <Upload className="w-3.5 h-3.5" /> Import CSV / JSON
               </button>
@@ -2674,170 +3283,178 @@ export default function App() {
     );
   }
 
-  
+  const showGridChrome = viewMode === 'sheet' || viewMode === 'split';
+  const gridForView = activeSheet?.type === 'grid' ? activeSheet : activeGridSheet;
+  const docForView = activeSheet?.type === 'doc' ? activeSheet : activeDocSheet;
 
   return (
-    <div className="h-screen w-full flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 overflow-hidden select-none transition-colors duration-300">
-      <div className="h-[3px] w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 shrink-0" />
+    <div className="h-[100dvh] w-full flex flex-col bg-[var(--fs-canvas)] text-[var(--fs-ink)] overflow-hidden select-none">
       {/* ====================================================================
-          TOP HEADER BAR
+          SINGLE CLEAN TOP HEADER BAR (48px)
       ==================================================================== */}
-      <header className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-3 sm:px-4 py-2 flex items-center justify-between gap-2 shrink-0">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <img src="/logo.svg" alt="FlexSheet Docs Logo" className="w-8 h-8 rounded-lg shadow-sm shrink-0" />
-          <div className="min-w-0">
-            <input
-              type="text"
-              value={workbook.title}
-              onChange={(e) => commitWorkbook((prev) => ({ ...prev, title: e.target.value }))}
-              aria-label="Workbook title"
-              className="font-semibold text-sm sm:text-base text-slate-900 dark:text-slate-100 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-indigo-500 rounded px-1.5 py-0.5 outline-none truncate max-w-[180px] sm:max-w-[280px]"
-            />
-            <div className="flex items-center gap-2 px-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-              <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                {saveStatus}
-              </span>
-              {liveSyncCount > 0 && (
-                <span className="hidden sm:inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400">
-                  <Radio className="w-3 h-3" /> Synced ({liveSyncCount})
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <header className="h-12 bg-[var(--fs-chrome)] border-b border-[var(--fs-border)] px-3 flex items-center justify-between gap-2 shrink-0">
+        {/* Left: Brand + Home + Title + Save state */}
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           <button
             type="button"
             onClick={() => setShowHomeHub(true)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:border-slate-700 transition-colors"
+            className="p-1 rounded-md hover:bg-[var(--fs-hover)] shrink-0"
             title="Back to Start Hub"
+            aria-label="Back to Start Hub"
           >
-            <Home className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
-            <span className="hidden lg:inline">Home</span>
+            <img src="/logo.svg" alt="FlexSheet Docs" className="w-6 h-6 rounded" />
           </button>
+          <span className="text-[var(--fs-border-strong)] select-none hidden sm:inline">/</span>
+          <input
+            type="text"
+            value={workbook.title}
+            onChange={(e) => commitWorkbook((prev) => ({ ...prev, title: e.target.value }))}
+            aria-label="Workbook title"
+            className="font-medium text-[13px] text-[var(--fs-ink)] bg-transparent hover:bg-[var(--fs-hover)] focus:bg-[var(--fs-surface)] focus:ring-1 focus:ring-[var(--fs-accent)] rounded px-1.5 py-1 outline-none truncate max-w-[140px] sm:max-w-[240px]"
+          />
+          <div className="hidden md:flex items-center gap-1.5 pl-1 text-[11px] text-[var(--fs-subtle)] whitespace-nowrap">
+            <span
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                saveStatus === 'Saving...' ? 'bg-amber-400' : 'bg-[var(--fs-accent)]'
+              }`}
+            />
+            <span>{saveStatus === 'Saved in Browser' ? 'Saved' : saveStatus}</span>
+            {liveSyncCount > 0 && (
+              <span className="inline-flex items-center gap-1 text-[var(--fs-accent-ink)] pl-1">
+                <Radio className="w-3 h-3" /> {liveSyncCount}
+              </span>
+            )}
+          </div>
+        </div>
 
+        {/* Center: Sheet / Split / Doc Switcher */}
+        <div
+          role="tablist"
+          aria-label="Workspace view mode"
+          className="flex items-center bg-[var(--fs-canvas)] border border-[var(--fs-border)] rounded-md p-0.5 shrink-0"
+        >
+          {[
+            { id: 'sheet', label: 'Sheet', icon: Table2 },
+            { id: 'split', label: 'Split', icon: Columns },
+            { id: 'doc', label: 'Doc', icon: FileText }
+          ].map(({ id, label, icon: Icon }) => {
+            const active = viewMode === id;
+            return (
+              <button
+                key={id}
+                role="tab"
+                aria-selected={active}
+                type="button"
+                onClick={() => handleSwitchViewMode(id)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-[12px] font-medium transition-colors ${
+                  active
+                    ? 'bg-[var(--fs-surface)] text-[var(--fs-ink)] border border-[var(--fs-border)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                    : 'text-[var(--fs-muted)] hover:text-[var(--fs-ink)] border border-transparent'
+                }`}
+              >
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-[var(--fs-accent-ink)]' : ''}`} />
+                <span className="hidden sm:inline">{label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Right: Utilities + Single Primary Action */}
+        <div className="flex items-center justify-end gap-1 flex-1 shrink-0">
           <button
             type="button"
             onClick={() => setConfirmResetOpen(true)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:border-slate-700 transition-colors"
-            title="Start a new blank workbook or load a template"
+            className="fs-btn-subtle p-1.5 rounded-md hidden sm:inline-flex"
+            title="New workbook or template"
+            aria-label="New workbook"
           >
-            <FilePlus2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-            <span className="hidden sm:inline">New</span>
+            <FilePlus2 className="w-4 h-4" />
           </button>
 
           <button
             type="button"
             onClick={() => setDarkMode((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:border-slate-700 transition-colors"
+            className="fs-btn-subtle p-1.5 rounded-md inline-flex"
             title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
-            {darkMode ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-slate-600" />}
-            <span className="hidden md:inline">{darkMode ? 'Light' : 'Dark'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setAutoArrange((v) => !v)}
-            className={`hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-              autoArrange
-                ? 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700'
-            }`}
-            title="Automatically expand columns & rows so long data never squeezes"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Auto-Arrange {autoArrange ? 'ON' : 'OFF'}</span>
+            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
           <button
             type="button"
             onClick={() => setShowExportModal(true)}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:border-slate-700 transition-colors"
+            className="fs-btn-outline inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[12px] font-medium"
+            title="Export or Import"
           >
             <Download className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Download / Import</span>
+            <span className="hidden lg:inline">Export</span>
           </button>
 
           <button
             type="button"
             onClick={() => setShowShareModal(true)}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors"
+            className="fs-primary-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium"
           >
             <Share2 className="w-3.5 h-3.5" />
-            <span>Share & Live Sync</span>
+            <span>Share</span>
           </button>
         </div>
       </header>
 
       {/* ====================================================================
-          FORMATTING TOOLBAR (Grid Mode)
+          SLIM FORMATTING TOOLBAR (When Grid Visible)
       ==================================================================== */}
-      {activeSheet?.type === 'grid' && (
-        <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 px-3 py-1.5 flex items-center gap-1.5 flex-wrap shrink-0">
+      {showGridChrome && gridForView && (
+        <div className="bg-[var(--fs-chrome)] border-b border-[var(--fs-border)] px-3 py-1 flex items-center gap-1 flex-wrap shrink-0 fs-no-print">
           {/* Undo / Redo */}
-          <div className="flex items-center gap-0.5 bg-slate-100/80 dark:bg-slate-800/70 p-0.5 rounded-xl">
+          <div className="flex items-center gap-0.5">
             <button
               type="button"
               onClick={handleUndo}
               disabled={history.length === 0}
-              className="p-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 text-slate-700 dark:text-slate-300"
+              className="fs-btn-subtle p-1.5 rounded disabled:opacity-30"
               title="Undo (Ctrl+Z)"
             >
-              <Undo2 className="w-4 h-4" />
+              <Undo2 className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
               onClick={handleRedo}
               disabled={future.length === 0}
-              className="p-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 text-slate-700 dark:text-slate-300"
+              className="fs-btn-subtle p-1.5 rounded disabled:opacity-30"
               title="Redo (Ctrl+Y)"
             >
-              <Redo2 className="w-4 h-4" />
+              <Redo2 className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          {/* Bold, Italic, Underline, Strike */}
-          <div className="flex items-center gap-0.5 bg-slate-100/80 dark:bg-slate-800/70 p-0.5 rounded-xl">
-            <button
-              type="button"
-              onClick={() => updateCell(selected.r, selected.c, { bold: !activeCell?.bold })}
-              className={`p-1.5 rounded ${activeCell?.bold ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}`}
-              title="Bold (Ctrl+B)"
-            >
-              <Bold className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => updateCell(selected.r, selected.c, { italic: !activeCell?.italic })}
-              className={`p-1.5 rounded ${activeCell?.italic ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}`}
-              title="Italic (Ctrl+I)"
-            >
-              <Italic className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => updateCell(selected.r, selected.c, { underline: !activeCell?.underline })}
-              className={`p-1.5 rounded ${activeCell?.underline ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}`}
-              title="Underline (Ctrl+U)"
-            >
-              <Underline className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => updateCell(selected.r, selected.c, { strike: !activeCell?.strike })}
-              className={`p-1.5 rounded ${activeCell?.strike ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}`}
-              title="Strikethrough"
-            >
-              <Strikethrough className="w-4 h-4" />
-            </button>
+          <div className="w-px h-4 bg-[var(--fs-border)] mx-1" />
+
+          {/* Text styles */}
+          <div className="flex items-center gap-0.5">
+            {[
+              { key: 'bold', icon: Bold, title: 'Bold (Ctrl+B)' },
+              { key: 'italic', icon: Italic, title: 'Italic (Ctrl+I)' },
+              { key: 'underline', icon: Underline, title: 'Underline (Ctrl+U)' },
+              { key: 'strike', icon: Strikethrough, title: 'Strikethrough' }
+            ].map(({ key, icon: Icon, title }) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => updateCell(selected.r, selected.c, { [key]: !activeCell?.[key] })}
+                className={`p-1.5 rounded ${activeCell?.[key] ? 'fs-btn-accent-soft' : 'fs-btn-subtle'}`}
+                title={title}
+              >
+                <Icon className="w-3.5 h-3.5" />
+              </button>
+            ))}
           </div>
+
+          <div className="w-px h-4 bg-[var(--fs-border)] mx-1" />
 
           {/* Alignment */}
-          <div className="flex items-center gap-0.5 bg-slate-100/80 dark:bg-slate-800/70 p-0.5 rounded-xl">
+          <div className="flex items-center gap-0.5">
             {[
               { id: 'left', icon: AlignLeft },
               { id: 'center', icon: AlignCenter },
@@ -2847,36 +3464,41 @@ export default function App() {
                 key={id}
                 type="button"
                 onClick={() => updateCell(selected.r, selected.c, { align: id })}
-                className={`p-1.5 rounded ${(activeCell?.align || 'left') === id ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}`}
+                className={`p-1.5 rounded ${(activeCell?.align || 'left') === id ? 'fs-btn-accent-soft' : 'fs-btn-subtle'}`}
                 title={`Align ${id}`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-3.5 h-3.5" />
               </button>
             ))}
           </div>
 
+          <div className="w-px h-4 bg-[var(--fs-border)] mx-1" />
+
           {/* Colors */}
-          <div className="flex items-center gap-0.5 bg-slate-100/80 dark:bg-slate-800/70 p-0.5 rounded-xl relative">
+          <div className="flex items-center gap-0.5 relative">
             <div className="relative">
               <button
                 type="button"
                 onClick={() => { setShowTextPicker((v) => !v); setShowBgPicker(false); }}
-                className="p-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center gap-0.5"
-                title="Text Color"
+                className="fs-btn-subtle p-1.5 rounded inline-flex items-center gap-1"
+                title="Text color"
               >
-                <Palette className="w-4 h-4" />
-                <span className="w-2.5 h-2.5 rounded-full border border-slate-300 dark:border-slate-600" style={{ backgroundColor: activeCell?.color || (darkMode ? '#F1F5F9' : '#0F172A') }} />
+                <Palette className="w-3.5 h-3.5" />
+                <span
+                  className="w-2 h-2 rounded-full border border-[var(--fs-border-strong)]"
+                  style={{ backgroundColor: activeCell?.color || (darkMode ? '#edf0f4' : '#141820') }}
+                />
               </button>
               {showTextPicker && (
-                <div className="fs-animate-modal absolute left-0 top-9 z-30 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-2 flex items-center gap-1.5">
+                <div className="fs-animate-modal absolute left-0 top-8 z-30 bg-[var(--fs-elevated)] border border-[var(--fs-border)] rounded-lg shadow-lg p-2 flex items-center gap-1.5">
                   {TEXT_PALETTE.map((c) => (
                     <button
                       key={c.label}
                       type="button"
                       onClick={() => { updateCell(selected.r, selected.c, { color: c.value }); setShowTextPicker(false); }}
                       title={c.label}
-                      className="w-6 h-6 rounded-full border border-slate-300 dark:border-slate-600 hover:scale-110 transition-transform"
-                      style={{ backgroundColor: c.value || (darkMode ? '#F1F5F9' : '#0F172A') }}
+                      className="w-5 h-5 rounded-full border border-[var(--fs-border-strong)] hover:scale-110 transition-transform"
+                      style={{ backgroundColor: c.value || (darkMode ? '#edf0f4' : '#141820') }}
                     />
                   ))}
                 </div>
@@ -2887,22 +3509,25 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => { setShowBgPicker((v) => !v); setShowTextPicker(false); }}
-                className="p-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center gap-0.5"
-                title="Cell Fill Color"
+                className="fs-btn-subtle p-1.5 rounded inline-flex items-center gap-1"
+                title="Cell fill color"
               >
-                <PaintBucket className="w-4 h-4" />
-                <span className="w-2.5 h-2.5 rounded-full border border-slate-300 dark:border-slate-600" style={{ backgroundColor: activeCell?.bg || (darkMode ? '#0F172A' : '#FFFFFF') }} />
+                <PaintBucket className="w-3.5 h-3.5" />
+                <span
+                  className="w-2 h-2 rounded-full border border-[var(--fs-border-strong)]"
+                  style={{ backgroundColor: activeCell?.bg ? (darkMode ? (DARK_BG_MAP[activeCell.bg] || activeCell.bg) : activeCell.bg) : 'var(--fs-surface)' }}
+                />
               </button>
               {showBgPicker && (
-                <div className="fs-animate-modal absolute left-0 top-9 z-30 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-2 flex items-center gap-1.5">
+                <div className="fs-animate-modal absolute left-0 top-8 z-30 bg-[var(--fs-elevated)] border border-[var(--fs-border)] rounded-lg shadow-lg p-2 flex items-center gap-1.5">
                   {BG_PALETTE.map((c) => (
                     <button
                       key={c.label}
                       type="button"
                       onClick={() => { updateCell(selected.r, selected.c, { bg: c.value }); setShowBgPicker(false); }}
                       title={c.label}
-                      className="w-6 h-6 rounded-full border border-slate-300 dark:border-slate-600 hover:scale-110 transition-transform"
-                      style={{ backgroundColor: c.value ? (darkMode ? (DARK_BG_MAP[c.value] || c.value) : c.value) : (darkMode ? '#0F172A' : '#FFFFFF') }}
+                      className="w-5 h-5 rounded-full border border-[var(--fs-border-strong)] hover:scale-110 transition-transform"
+                      style={{ backgroundColor: c.value ? (darkMode ? (DARK_BG_MAP[c.value] || c.value) : c.value) : (darkMode ? '#111419' : '#ffffff') }}
                     />
                   ))}
                 </div>
@@ -2910,135 +3535,102 @@ export default function App() {
             </div>
           </div>
 
-          {/* Number Formats & Clear */}
-          <div className="flex items-center gap-0.5 bg-slate-100/80 dark:bg-slate-800/70 p-0.5 rounded-xl">
-            <button
-              type="button"
-              onClick={() => updateCell(selected.r, selected.c, { numFormat: activeCell?.numFormat === 'currency' ? '' : 'currency', align: 'right' })}
-              className={`p-1.5 rounded ${activeCell?.numFormat === 'currency' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}`}
-              title="Currency Format ($)"
-            >
-              <DollarSign className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => updateCell(selected.r, selected.c, { numFormat: activeCell?.numFormat === 'percent' ? '' : 'percent', align: 'right' })}
-              className={`p-1.5 rounded ${activeCell?.numFormat === 'percent' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}`}
-              title="Percentage Format (%)"
-            >
-              <Percent className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => updateCell(selected.r, selected.c, { numFormat: activeCell?.numFormat === 'number' ? '' : 'number', align: 'right' })}
-              className={`p-1.5 rounded ${activeCell?.numFormat === 'number' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}`}
-              title="Thousands Format (1,000)"
-            >
-              <Hash className="w-4 h-4" />
-            </button>
+          <div className="w-px h-4 bg-[var(--fs-border)] mx-1" />
+
+          {/* Number formats & Clear */}
+          <div className="flex items-center gap-0.5">
+            {[
+              { id: 'currency', icon: DollarSign, title: 'Currency ($)' },
+              { id: 'percent', icon: Percent, title: 'Percent (%)' },
+              { id: 'number', icon: Hash, title: 'Number (1,000)' }
+            ].map(({ id, icon: Icon, title }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => updateCell(selected.r, selected.c, { numFormat: activeCell?.numFormat === id ? '' : id, align: 'right' })}
+                className={`p-1.5 rounded ${activeCell?.numFormat === id ? 'fs-btn-accent-soft' : 'fs-btn-subtle'}`}
+                title={title}
+              >
+                <Icon className="w-3.5 h-3.5" />
+              </button>
+            ))}
             <button
               type="button"
               onClick={() => updateCell(selected.r, selected.c, { value: '', bold: false, italic: false, underline: false, strike: false, bg: '', color: '', align: 'left', numFormat: '' })}
-              className="p-1.5 rounded hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400"
-              title="Clear Cell Value & Formatting"
+              className="fs-btn-subtle p-1.5 rounded hover:text-rose-500"
+              title="Clear cell value & formatting"
             >
-              <Eraser className="w-4 h-4" />
+              <Eraser className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          {/* Attach Nested Doc inside Cell */}
+          <div className="w-px h-4 bg-[var(--fs-border)] mx-1" />
+
+          {/* Nested Cell Doc + Remix */}
           <button
             type="button"
             onClick={() => setDocDrawerCell({ r: selected.r, c: selected.c })}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/70 dark:text-indigo-300 dark:border-indigo-800 transition-colors"
-            title="Open or attach a rich Document inside the selected cell"
+            className="fs-btn-accent-soft inline-flex items-center gap-1.5 px-2 py-1 rounded text-[11px] font-medium"
+            title="Open or attach a rich document inside the selected cell"
           >
-            <FileText className="w-3.5 h-3.5" />
-            <span>{activeCell?.docContent ? 'Edit Cell Doc' : 'Doc in Cell'}</span>
+            <FileText className="w-3 h-3" />
+            <span>{activeCell?.docContent ? 'Cell Doc' : '+ Cell Doc'}</span>
           </button>
 
-          {/* Remix Excel Sheet -> Doc Tab */}
           <button
             type="button"
             onClick={remixSheetToDoc}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 dark:bg-violet-950/60 dark:hover:bg-violet-900/70 dark:text-violet-300 dark:border-violet-800 transition-colors"
-            title="Convert & mix this Excel sheet (and its cell docs) into a Rich Doc tab"
+            className="fs-btn-subtle inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium"
+            title="Convert this sheet into a Doc tab"
           >
-            <ArrowRightLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Remix → Doc</span>
+            <ArrowRightLeft className="w-3 h-3" />
+            <span className="hidden md:inline">Remix → Doc</span>
           </button>
 
-          {/* Density Toggle */}
-          <div className="hidden lg:flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-[11px] font-medium">
-            {['compact', 'comfortable', 'spacious'].map((d) => (
-              <button
-                key={d}
-                type="button"
-                onClick={() => setDensity(d)}
-                className={`px-2 py-0.5 rounded-md capitalize transition-colors ${
-                  density === d
-                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-slate-100'
-                    : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
-                }`}
-              >
-                {d}
-              </button>
-            ))}
-          </div>
+          {/* Right side: Auto-Arrange + Density */}
+          <div className="flex items-center gap-1.5 ml-auto">
+            <button
+              type="button"
+              onClick={() => setAutoArrange((v) => !v)}
+              className={`hidden md:inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium ${
+                autoArrange ? 'fs-btn-accent-soft' : 'fs-btn-subtle'
+              }`}
+              title="Auto-expand columns and rows so long text never clips"
+            >
+              <Sparkles className="w-3 h-3" />
+              <span>Auto-Fit</span>
+            </button>
 
-          {/* Unlimited Quick Add */}
-          <div className="flex items-center gap-1 ml-auto">
-            <div className="relative hidden sm:block">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter rows..."
-                className="pl-8 pr-6 py-1 text-xs bg-slate-100 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 border border-transparent focus:border-indigo-300 dark:focus:border-indigo-500 dark:text-slate-100 dark:placeholder-slate-400 rounded-lg outline-none w-36 sm:w-44 transition-all"
-              />
-              {searchQuery && (
+            <div className="hidden xl:flex items-center border border-[var(--fs-border)] rounded bg-[var(--fs-canvas)] p-0.5 text-[11px]">
+              {['compact', 'comfortable', 'spacious'].map((d) => (
                 <button
+                  key={d}
                   type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                  onClick={() => setDensity(d)}
+                  className={`px-2 py-0.5 rounded-[3px] capitalize font-medium ${
+                    density === d
+                      ? 'bg-[var(--fs-surface)] text-[var(--fs-ink)] border border-[var(--fs-border)]'
+                      : 'text-[var(--fs-subtle)] hover:text-[var(--fs-ink)] border border-transparent'
+                  }`}
                 >
-                  <X className="w-3 h-3" />
+                  {d}
                 </button>
-              )}
+              ))}
             </div>
-
-            <button
-              type="button"
-              onClick={() => addRows(5)}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200"
-              title="Add 5 more rows"
-            >
-              <Rows className="w-3.5 h-3.5" />
-              <span>+5 Rows</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => addColumns(2)}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200"
-              title="Add 2 more columns"
-            >
-              <Columns className="w-3.5 h-3.5" />
-              <span>+2 Cols</span>
-            </button>
           </div>
         </div>
       )}
 
       {/* ====================================================================
-          FORMULA & SLASH COMMAND BAR (Grid Mode)
+          SLIM MONOSPACED FORMULA BAR (JetBrains Mono)
       ==================================================================== */}
-      {activeSheet?.type === 'grid' && (
-        <div className="bg-slate-50 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 px-3 py-1.5 flex items-center gap-2 shrink-0 relative">
-          <div className="px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono font-semibold text-indigo-700 dark:text-indigo-300 min-w-[54px] text-center">
+      {showGridChrome && gridForView && (
+        <div className="h-9 bg-[var(--fs-surface)] border-b border-[var(--fs-border)] px-3 flex items-center gap-2 shrink-0 relative fs-no-print">
+          <div className="font-mono tabular-nums text-[11px] font-semibold text-[var(--fs-accent-ink)] bg-[var(--fs-accent-soft)] border border-[var(--fs-accent)]/20 rounded px-2 py-0.5 min-w-[48px] text-center select-text">
             {colIndexToLetter(selected.c)}{selected.r + 1}
           </div>
-          <span className="text-xs font-mono text-slate-400 select-none">fx</span>
+          <span className="font-mono text-[12px] italic text-[var(--fs-subtle)] select-none pr-0.5">fx</span>
+          <div className="w-px h-4 bg-[var(--fs-border)]" />
           <input
             type="text"
             value={activeCell?.value ?? ''}
@@ -3047,57 +3639,81 @@ export default function App() {
               updateCell(selected.r, selected.c, { value: e.target.value });
             }}
             onKeyDown={(e) => handleCellKeyDown(e, selected.r, selected.c)}
-            placeholder="Type long text (auto-expands), =SUM(E1:E4), or type / for Slash Commands..."
-            className="flex-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-indigo-400 dark:focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-900/50 dark:text-slate-100 dark:placeholder-slate-400 rounded-lg px-2.5 py-1 text-xs sm:text-sm outline-none select-text"
+            placeholder="Value, =SUM(E1:E4), or /command..."
+            className="flex-1 min-w-0 bg-transparent font-mono text-[12.5px] text-[var(--fs-ink)] placeholder:text-[var(--fs-subtle)] outline-none select-text"
           />
-          <button
-            type="button"
-            onClick={() => {
-              const colL = colIndexToLetter(selected.c);
-              const endR = Math.max(1, selected.r);
-              const formula = selected.r > 0 ? `=SUM(${colL}1:${colL}${endR})` : '=SUM(A1:A5)';
-              updateCell(selected.r, selected.c, { value: formula });
-              showToast(`Inserted ${formula}`);
-            }}
-            className="hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 text-slate-600 dark:text-slate-300"
-            title="Auto-insert =SUM() for the cells above"
-          >
-            <span>Σ SUM</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              const colL = colIndexToLetter(selected.c);
-              const endR = Math.max(1, selected.r);
-              const formula = selected.r > 0 ? `=AVERAGE(${colL}1:${colL}${endR})` : '=AVERAGE(A1:A5)';
-              updateCell(selected.r, selected.c, { value: formula });
-              showToast(`Inserted ${formula}`);
-            }}
-            className="hidden lg:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-sky-50 dark:hover:bg-sky-950/60 hover:text-sky-700 dark:hover:text-sky-300 text-slate-600 dark:text-slate-300"
-            title="Auto-insert =AVERAGE() for the cells above"
-          >
-            <span>AVG</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setIsEditing(true);
-              updateCell(selected.r, selected.c, { value: '/' });
-              setSlashIndex(0);
-            }}
-            className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-700 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300"
-            title="Open Slash Command menu"
-          >
-            <span className="font-mono font-bold">/</span>
-            <span>Commands</span>
-          </button>
+
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                const colL = colIndexToLetter(selected.c);
+                const endR = Math.max(1, selected.r);
+                const formula = selected.r > 0 ? `=SUM(${colL}1:${colL}${endR})` : '=SUM(A1:A5)';
+                updateCell(selected.r, selected.c, { value: formula });
+                showToast(`Inserted ${formula}`);
+              }}
+              className="hidden md:inline-flex items-center px-1.5 py-0.5 rounded font-mono text-[11px] font-medium fs-btn-subtle"
+              title="Insert =SUM() for cells above"
+            >
+              Σ SUM
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const colL = colIndexToLetter(selected.c);
+                const endR = Math.max(1, selected.r);
+                const formula = selected.r > 0 ? `=AVERAGE(${colL}1:${colL}${endR})` : '=AVERAGE(A1:A5)';
+                updateCell(selected.r, selected.c, { value: formula });
+                showToast(`Inserted ${formula}`);
+              }}
+              className="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded font-mono text-[11px] font-medium fs-btn-subtle"
+              title="Insert =AVERAGE() for cells above"
+            >
+              AVG
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsEditing(true);
+                updateCell(selected.r, selected.c, { value: '/' });
+                setSlashIndex(0);
+              }}
+              className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-mono text-[11px] font-medium fs-btn-subtle border border-[var(--fs-border)]"
+              title="Open Slash Command menu"
+            >
+              /
+            </button>
+
+            <div className="w-px h-4 bg-[var(--fs-border)] mx-0.5 hidden sm:block" />
+
+            <div className="relative hidden sm:block">
+              <Search className="w-3 h-3 text-[var(--fs-subtle)] absolute left-2 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Filter..."
+                className="pl-6 pr-5 py-0.5 text-[11px] bg-[var(--fs-canvas)] border border-[var(--fs-border)] focus:border-[var(--fs-accent)] text-[var(--fs-ink)] placeholder:text-[var(--fs-subtle)] rounded outline-none w-28 md:w-36"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[var(--fs-subtle)] hover:text-[var(--fs-ink)]"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+            </div>
+          </div>
 
           {/* Floating Slash Command Palette */}
           {filteredSlashCommands.length > 0 && (
-            <div className="fs-animate-modal absolute left-20 top-11 z-40 w-80 max-w-[90vw] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden">
-              <div className="px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700 text-[11px] font-semibold text-slate-500 dark:text-slate-400 flex items-center justify-between">
-                <span>SLASH COMMANDS</span>
-                <span>↑↓ + Enter</span>
+            <div className="fs-animate-modal absolute left-16 top-9 z-40 w-80 max-w-[90vw] bg-[var(--fs-elevated)] border border-[var(--fs-border)] rounded-lg shadow-xl overflow-hidden">
+              <div className="px-3 py-1.5 bg-[var(--fs-chrome)] border-b border-[var(--fs-border)] text-[10px] font-mono uppercase tracking-wider text-[var(--fs-subtle)] flex items-center justify-between">
+                <span>Commands</span>
+                <span>↑↓ Enter</span>
               </div>
               <div className="max-h-60 overflow-y-auto py-1">
                 {filteredSlashCommands.map((item, idx) => (
@@ -3108,17 +3724,17 @@ export default function App() {
                       e.preventDefault();
                       executeSlashCommand(item.id, selected.r, selected.c);
                     }}
-                    className={`w-full text-left px-3 py-2 flex items-center justify-between gap-2 text-xs transition-colors ${
+                    className={`w-full text-left px-3 py-1.5 flex items-center justify-between gap-2 text-xs transition-colors ${
                       idx === slashIndex
-                        ? 'bg-indigo-50 text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-200'
-                        : 'hover:bg-slate-50 text-slate-700 dark:hover:bg-slate-800 dark:text-slate-200'
+                        ? 'bg-[var(--fs-accent-soft)] text-[var(--fs-ink)]'
+                        : 'hover:bg-[var(--fs-hover)] text-[var(--fs-ink)]'
                     }`}
                   >
-                    <div>
-                      <div className="font-semibold">{item.label}</div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400">{item.desc}</div>
+                    <div className="min-w-0">
+                      <div className="font-medium truncate">{item.label}</div>
+                      <div className="text-[11px] text-[var(--fs-subtle)] truncate">{item.desc}</div>
                     </div>
-                    <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-[var(--fs-canvas)] border border-[var(--fs-border)] text-[var(--fs-muted)] shrink-0">
                       {item.cmd}
                     </span>
                   </button>
@@ -3130,389 +3746,56 @@ export default function App() {
       )}
 
       {/* ====================================================================
-          MAIN WORKSPACE CANVAS (FlexGrid Sheet OR Rich Doc Sheet)
+          MAIN WORKSPACE CANVAS (Sheet | Split | Doc)
       ==================================================================== */}
-      <main className="flex-1 overflow-auto relative bg-slate-100/60 dark:bg-slate-950">
-        {activeSheet?.type === 'grid' ? (
-          <div key={activeSheet?.id} className="fs-animate-fade-up p-2 sm:p-3 inline-block min-w-full">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-              <table className="border-collapse w-full" style={{ tableLayout: 'fixed' }}>
-                <thead className="sticky top-0 z-20">
-                  <tr className="bg-slate-100/95 dark:bg-slate-800/95 backdrop-blur-sm text-slate-600 dark:text-slate-300">
-                    <th className="w-12 border border-slate-200 dark:border-slate-700/80 px-2 py-2 text-[11px] font-semibold text-center text-slate-400 dark:text-slate-500">
-                      #
-                    </th>
-                    {Array.from({ length: activeSheet.colCount }, (_, c) => {
-                      const colLetter = colIndexToLetter(c);
-                      const customName = activeSheet.colHeaders?.[c];
-                      const isColActive = selected.c === c;
-                      return (
-                        <th
-                          key={c}
-                          style={{ width: `${computedColWidths[c] || 180}px` }}
-                          className={`border border-slate-200 dark:border-slate-700/80 px-2.5 py-2 text-left text-xs font-semibold group relative transition-colors ${
-                            isColActive
-                              ? 'bg-indigo-50/90 text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-200'
-                              : 'text-slate-700 dark:text-slate-200'
-                          }`}
-                        >
-                          {editingColIdx === c ? (
-                            <input
-                              type="text"
-                              autoFocus
-                              value={editingColName}
-                              onChange={(e) => setEditingColName(e.target.value)}
-                              onBlur={() => {
-                                updateActiveSheet((s) => ({
-                                  ...s,
-                                  colHeaders: { ...s.colHeaders, [c]: editingColName.trim() }
-                                }));
-                                setEditingColIdx(null);
-                              }}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter') e.currentTarget.blur();
-                                if (e.key === 'Escape') setEditingColIdx(null);
-                              }}
-                              className="w-full bg-white dark:bg-slate-900 border border-indigo-400 dark:border-indigo-500 rounded px-1.5 py-0.5 text-xs text-slate-900 dark:text-slate-100 outline-none"
-                            />
-                          ) : (
-                            <div className="flex items-center justify-between gap-1">
-                              <button
-                                type="button"
-                                onDoubleClick={() => {
-                                  setEditingColIdx(c);
-                                  setEditingColName(customName || '');
-                                }}
-                                onClick={() => {
-                                  setEditingColIdx(c);
-                                  setEditingColName(customName || '');
-                                }}
-                                className="truncate text-left hover:text-indigo-700 dark:hover:text-indigo-300 flex items-center gap-1.5"
-                                title="Click to rename column header"
-                              >
-                                <span className="font-mono text-[10px] px-1 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
-                                  {colLetter}
-                                </span>
-                                <span className="truncate">{customName || `Column ${colLetter}`}</span>
-                              </button>
-                              <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
-                                <button
-                                  type="button"
-                                  onClick={() => sortByColumn(c)}
-                                  className="p-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400"
-                                  title="Sort column A → Z"
-                                >
-                                  <ArrowUpDown className="w-3 h-3" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => deleteColumn(c)}
-                                  className="p-0.5 rounded hover:bg-rose-100 dark:hover:bg-rose-950/60 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400"
-                                  title="Delete column"
-                                >
-                                  <Trash2 className="w-3 h-3" />
-                                </button>
-                              </div>
-                            </div>
-                          )}
-                        </th>
-                      );
-                    })}
-                    {/* Quick Add Column Header */}
-                    <th className="w-12 border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/60 p-1 text-center">
-                      <button
-                        type="button"
-                        onClick={() => addColumns(1)}
-                        className="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-700 inline-flex items-center justify-center transition-colors"
-                        title="Add unlimited column"
-                      >
-                        <Plus className="w-4 h-4" />
-                      </button>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {visibleRowIndices.map((r) => (
-                    <tr key={r} className="group/row">
-                      <td className={`border border-slate-200 dark:border-slate-700/80 px-1.5 py-2 text-center align-top transition-colors ${
-                        selected.r === r
-                          ? 'bg-indigo-50/90 dark:bg-indigo-950/70'
-                          : 'bg-slate-50/80 dark:bg-slate-800/60'
-                      }`}>
-                        <div className="flex flex-col items-center gap-1">
-                          <span className={`text-[11px] font-mono font-medium ${
-                            selected.r === r
-                              ? 'text-indigo-700 dark:text-indigo-300 font-bold'
-                              : 'text-slate-400 dark:text-slate-500'
-                          }`}>{r + 1}</span>
-                          <button
-                            type="button"
-                            onClick={() => deleteRow(r)}
-                            className="opacity-0 group-hover/row:opacity-100 p-0.5 rounded hover:bg-rose-100 dark:hover:bg-rose-950/60 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition-opacity"
-                            title="Delete row"
-                          >
-                            <Trash2 className="w-3 h-3" />
-                          </button>
-                        </div>
-                      </td>
-                      {Array.from({ length: activeSheet.colCount }, (_, c) => {
-                        const cell = activeSheet.cells[cellKey(r, c)];
-                        const displayValue = evaluateCellValue(cell?.value ?? '', activeSheet.cells);
-                        const isSel = selected.r === r && selected.c === c;
-                        
-
-  return (
-                          <AutoExpandCell
-                            key={c}
-                            r={r}
-                            c={c}
-                            cell={cell}
-                            displayValue={displayValue}
-                            isSelected={isSel}
-                            isEditing={isSel && isEditing}
-                            density={density}
-                            darkMode={darkMode}
-                            onSelect={(rr, cc) => {
-                              if (selected.r === rr && selected.c === cc) {
-                                setIsEditing(true);
-                              } else {
-                                setSelected({ r: rr, c: cc });
-                                setIsEditing(false);
-                              }
-                            }}
-                            onStartEdit={(rr, cc) => {
-                              setSelected({ r: rr, c: cc });
-                              setIsEditing(true);
-                            }}
-                            onChange={(rr, cc, val) => updateCell(rr, cc, { value: val })}
-                            onKeyDown={handleCellKeyDown}
-                            onOpenDoc={(rr, cc) => setDocDrawerCell({ r: rr, c: cc })}
-                          />
-                        );
-                      })}
-                      <td className="border border-slate-200 dark:border-slate-700/80 bg-slate-50/40 dark:bg-slate-800/40" />
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-
-              {/* Unlimited Rows Footer Bar */}
-              <div className="bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-800 px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => addRows(1)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-slate-200 dark:border-slate-700 transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5" /> Add Row
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => addRows(10)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
-                  >
-                    +10 Rows
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => addColumns(1)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-slate-200 dark:border-slate-700 transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5" /> Add Column
-                  </button>
-                </div>
-                <div className="flex items-center gap-3 flex-wrap text-[11px] text-slate-500 dark:text-slate-400">
-                  {activeColStats && activeColStats.filled > 0 && (
-                    <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-indigo-50/80 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 font-mono">
-                      <span className="font-semibold">Col {activeColStats.colLetter}:</span>
-                      <span>{activeColStats.filled} filled</span>
-                      {activeColStats.numCount > 0 && (
-                        <>
-                          <span>• Sum {activeColStats.sum}</span>
-                          <span>• Avg {activeColStats.avg}</span>
-                        </>
-                      )}
-                    </div>
-                  )}
-                  <span>{activeSheet.rowCount} rows × {activeSheet.colCount} cols</span>
-                </div>
-              </div>
+      <main className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden bg-[var(--fs-canvas)]">
+        {viewMode === 'sheet' && renderGridPane(gridForView, false)}
+        {viewMode === 'doc' && renderDocPane(docForView, false)}
+        {viewMode === 'split' && (
+          <>
+            <div onMouseDownCapture={() => { if (gridForView && activeSheet?.id !== gridForView.id) setWorkbook((prev) => ({ ...prev, activeSheetId: gridForView.id })); }} className="flex-1 min-w-0 min-h-[45%] lg:min-h-0 flex flex-col border-b lg:border-b-0 lg:border-r border-[var(--fs-border)] overflow-hidden">
+              {renderGridPane(gridForView, true)}
             </div>
-          </div>
-        ) : (
-          /* ==================================================================
-             RICH DOC SHEET VIEW (Docs inside the Excel Workbook!)
-          ================================================================== */
-          <div key={activeSheet?.id} className="fs-animate-fade-up max-w-3xl mx-auto my-6 px-4">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10 select-text">
-              <div className="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-100 dark:border-slate-800 flex-wrap">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70 px-2.5 py-1 rounded-full">
-                    <FileText className="w-3.5 h-3.5" /> Embedded Doc Sheet
-                  </span>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium px-1.5">
-                    {(activeSheet.docBlocks || []).length} blocks • {docWordCount} words
-                  </span>
-                  <button
-                    type="button"
-                    onClick={remixDocToSheet}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 dark:bg-violet-950/60 dark:hover:bg-violet-900/70 dark:text-violet-300 dark:border-violet-800 transition-colors"
-                    title="Convert & remix this Document into an Excel Grid sheet"
-                  >
-                    <ArrowRightLeft className="w-3.5 h-3.5" />
-                    <span>Remix → Excel</span>
-                  </button>
-                </div>
-                <div className="flex items-center gap-1 flex-wrap">
-                  {[
-                    { type: 'h1', label: 'H1', icon: Heading1 },
-                    { type: 'h2', label: 'H2', icon: Heading2 },
-                    { type: 'p', label: 'Text', icon: Type },
-                    { type: 'bullet', label: 'Bullet', icon: List },
-                    { type: 'todo', label: 'Checklist', icon: CheckSquare },
-                    { type: 'quote', label: 'Quote', icon: Quote },
-                    { type: 'callout', label: 'Callout', icon: Sparkles },
-                    { type: 'code', label: 'Code', icon: Code2 },
-                    { type: 'divider', label: 'Divider', icon: Minus }
-                  ].map(({ type, label, icon: Icon }) => (
-                    <button
-                      key={type}
-                      type="button"
-                      onClick={() => addDocBlock(type)}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-700 dark:hover:text-indigo-300 text-slate-700 dark:text-slate-300 transition-colors"
-                    >
-                      <Icon className="w-3.5 h-3.5" />
-                      <span>{label}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                {(activeSheet.docBlocks || []).map((block, bIdx, allBlocks) => (
-                  <div key={block.id} className="group flex items-start gap-2">
-                    {block.type === 'todo' && (
-                      <button
-                        type="button"
-                        onClick={() => updateDocBlock(block.id, { checked: !block.checked })}
-                        className="mt-1.5 text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 shrink-0"
-                      >
-                        {block.checked ? <CheckSquare className="w-4 h-4" /> : <Square className="w-4 h-4 text-slate-400 dark:text-slate-500" />}
-                      </button>
-                    )}
-                    {block.type === 'bullet' && (
-                      <span className="mt-1.5 text-indigo-500 dark:text-indigo-400 font-bold select-none shrink-0 px-1">•</span>
-                    )}
-                    {block.type === 'callout' && (
-                      <Sparkles className="w-4 h-4 mt-2.5 text-amber-500 shrink-0" />
-                    )}
-                    {block.type === 'divider' ? (
-                      <div className="flex-1 py-3">
-                        <hr className="border-slate-200 dark:border-slate-700" />
-                      </div>
-                    ) : (
-                      <textarea
-                        ref={(el) => {
-                          if (el) {
-                            el.style.height = 'auto';
-                            el.style.height = `${el.scrollHeight}px`;
-                          }
-                        }}
-                        rows={1}
-                        value={block.text}
-                        onChange={(e) => {
-                          e.target.style.height = 'auto';
-                          e.target.style.height = `${e.target.scrollHeight}px`;
-                          updateDocBlock(block.id, { text: e.target.value });
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' && !e.shiftKey && (block.type === 'todo' || block.type === 'bullet')) {
-                            e.preventDefault();
-                            insertDocBlockAfter(block.id, block.type);
-                          }
-                        }}
-                        placeholder={`Write ${block.type}...`}
-                        className={`w-full bg-transparent outline-none resize-none overflow-hidden rounded-lg px-2.5 py-1.5 focus:bg-slate-50 dark:focus:bg-slate-800/60 transition-colors ${
-                          block.type === 'h1'
-                            ? 'text-2xl font-bold text-slate-900 dark:text-slate-100'
-                            : block.type === 'h2'
-                            ? 'text-lg font-semibold text-slate-800 dark:text-slate-200 mt-2'
-                            : block.type === 'quote'
-                            ? 'border-l-4 border-indigo-400 dark:border-indigo-500 pl-4 py-2 bg-indigo-50/40 dark:bg-indigo-950/40 italic text-slate-700 dark:text-slate-300 text-sm'
-                            : block.type === 'callout'
-                            ? 'bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 rounded-xl px-3 py-2 text-sm text-slate-800 dark:text-amber-100'
-                            : block.type === 'code'
-                            ? 'font-mono text-xs bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-slate-800 dark:text-emerald-300'
-                            : block.type === 'todo' && block.checked
-                            ? 'text-sm text-slate-400 dark:text-slate-500 line-through'
-                            : 'text-sm text-slate-700 dark:text-slate-300 leading-relaxed'
-                        }`}
-                        style={{ minHeight: block.type === 'h1' ? '44px' : '34px' }}
-                      />
-                    )}
-                    <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
-                      <button
-                        type="button"
-                        disabled={bIdx === 0}
-                        onClick={() => moveDocBlock(block.id, -1)}
-                        className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-25 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-                        title="Move block up"
-                      >
-                        <ArrowUp className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        disabled={bIdx === allBlocks.length - 1}
-                        onClick={() => moveDocBlock(block.id, 1)}
-                        className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-25 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-                        title="Move block down"
-                      >
-                        <ArrowDown className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => deleteDocBlock(block.id)}
-                        className="p-1 rounded hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400"
-                        title="Delete block"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
+            <div className="w-full lg:w-[44%] lg:min-w-[360px] lg:max-w-[660px] min-h-[45%] lg:min-h-0 flex flex-col overflow-hidden">
+              {renderDocPane(docForView, true)}
             </div>
-          </div>
+          </>
         )}
       </main>
 
       {/* ====================================================================
-          BOTTOM SHEET TABS BAR (FlexGrid Sheets + Doc Sheets)
+          BOTTOM SHEET TABS BAR (Flat Hairline + Active Teal Underline)
       ==================================================================== */}
-      <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-3 py-1.5 flex items-center justify-between gap-2 shrink-0 overflow-x-auto">
-        <div className="flex items-center gap-1.5">
+      <footer className="h-9 bg-[var(--fs-chrome)] border-t border-[var(--fs-border)] px-2 flex items-center justify-between gap-2 shrink-0 overflow-x-auto">
+        <div className="flex items-center h-full">
           {workbook.sheets.map((sheet) => {
-            const isActive = sheet.id === activeSheet?.id;
-            
-
-  return (
+            const isActive =
+              viewMode === 'split'
+                ? sheet.id === gridForView?.id || sheet.id === docForView?.id
+                : sheet.id === activeSheet?.id;
+            return (
               <div
                 key={sheet.id}
-                className={`group flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-all duration-150 cursor-pointer hover:-translate-y-0.5 ${
-                  isActive
-                    ? 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-800 shadow-sm'
-                    : 'bg-slate-50 text-slate-600 border-transparent hover:bg-slate-100 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-800'
+                className={`group h-full flex items-center gap-1.5 px-3 text-[12px] font-medium border-r border-[var(--fs-border)] cursor-pointer transition-colors ${
+                  isActive ? 'fs-tab-active' : 'fs-tab-inactive'
                 }`}
                 onClick={() => {
                   commitWorkbook((prev) => ({ ...prev, activeSheetId: sheet.id }));
+                  if (sheet.type === 'grid') {
+                    setLastGridId(sheet.id);
+                    if (viewMode === 'doc') setViewMode('sheet');
+                  } else {
+                    setLastDocId(sheet.id);
+                    if (viewMode === 'sheet') setViewMode('doc');
+                  }
                   setSelected({ r: 0, c: 0 });
                   setIsEditing(false);
                 }}
               >
                 {sheet.type === 'doc' ? (
-                  <FileText className="w-3.5 h-3.5 shrink-0" />
+                  <FileText className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-[var(--fs-accent-ink)]' : ''}`} />
                 ) : (
-                  <Table2 className="w-3.5 h-3.5 shrink-0" />
+                  <Table2 className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-[var(--fs-accent-ink)]' : ''}`} />
                 )}
 
                 {editingSheetId === sheet.id ? (
@@ -3536,7 +3819,7 @@ export default function App() {
                       if (e.key === 'Enter') e.currentTarget.blur();
                       if (e.key === 'Escape') setEditingSheetId(null);
                     }}
-                    className="w-24 bg-white dark:bg-slate-900 border border-indigo-400 dark:border-indigo-500 rounded px-1 py-0.5 text-xs text-slate-900 dark:text-slate-100 outline-none"
+                    className="fs-input w-24 rounded px-1 py-0.5 text-[12px]"
                   />
                 ) : (
                   <span
@@ -3559,7 +3842,7 @@ export default function App() {
                       e.stopPropagation();
                       deleteSheet(sheet.id);
                     }}
-                    className="opacity-0 group-hover:opacity-100 hover:text-rose-600 dark:hover:text-rose-400 transition-opacity"
+                    className="opacity-0 group-hover:opacity-100 hover:text-rose-500 transition-opacity ml-0.5"
                     title="Delete tab"
                   >
                     <X className="w-3 h-3" />
@@ -3569,93 +3852,96 @@ export default function App() {
             );
           })}
 
-          <div className="flex items-center gap-1 pl-1 border-l border-slate-200 dark:border-slate-700">
+          <div className="flex items-center gap-0.5 pl-2">
             <button
               type="button"
               onClick={() => addNewSheet('grid')}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-700 dark:hover:text-indigo-300 whitespace-nowrap"
+              className="fs-btn-subtle inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium whitespace-nowrap"
             >
-              <Plus className="w-3.5 h-3.5" /> Sheet
+              <Plus className="w-3 h-3" /> Sheet
             </button>
             <button
               type="button"
               onClick={() => addNewSheet('doc')}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-700 dark:hover:text-indigo-300 whitespace-nowrap"
+              className="fs-btn-subtle inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium whitespace-nowrap"
             >
-              <Plus className="w-3.5 h-3.5" /> Doc Tab
+              <Plus className="w-3 h-3" /> Doc
             </button>
             <button
               type="button"
               onClick={duplicateActiveSheet}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-violet-50 dark:hover:bg-violet-950/60 hover:text-violet-700 dark:hover:text-violet-300 whitespace-nowrap"
+              className="fs-btn-subtle inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium whitespace-nowrap hidden sm:inline-flex"
               title="Duplicate current tab to remix it"
             >
-              <Copy className="w-3.5 h-3.5" /> Remix Tab
+              <Copy className="w-3 h-3" /> Duplicate
             </button>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setConfirmResetOpen(true)}
-          className="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 px-2 py-1 rounded whitespace-nowrap"
-          title="Start a blank workspace or load demo template"
-        >
-          <FilePlus2 className="w-3.5 h-3.5" /> New / Reset
-        </button>
+        <div className="flex items-center gap-2 shrink-0 pr-1">
+          <button
+            type="button"
+            onClick={() => setConfirmResetOpen(true)}
+            className="fs-btn-subtle inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded whitespace-nowrap"
+            title="Start a blank workspace or load demo template"
+          >
+            <FilePlus2 className="w-3 h-3" />
+            <span className="hidden sm:inline">New / Reset</span>
+          </button>
+        </div>
       </footer>
 
       {/* ====================================================================
           NESTED DOC INSIDE CELL DRAWER
       ==================================================================== */}
       {docDrawerCell && drawerCellData && (
-        <div className="fs-animate-backdrop fixed inset-0 z-50 bg-slate-900/30 dark:bg-slate-950/60 backdrop-blur-[2px] flex justify-end">
-          <div className="fs-animate-drawer w-full max-w-lg bg-white dark:bg-slate-900 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col select-text">
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div className="fs-animate-backdrop fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] flex justify-end">
+          <div className="fs-animate-drawer w-full max-w-lg bg-[var(--fs-surface)] h-full shadow-2xl border-l border-[var(--fs-border)] flex flex-col select-text">
+            <div className="h-12 px-5 border-b border-[var(--fs-border)] flex items-center justify-between bg-[var(--fs-chrome)]">
               <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold">
+                <span className="font-mono tabular-nums text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--fs-accent-soft)] text-[var(--fs-accent-ink)] border border-[var(--fs-accent)]/20">
                   {colIndexToLetter(docDrawerCell.c)}{docDrawerCell.r + 1}
                 </span>
-                <h2 className="font-semibold text-slate-900 dark:text-slate-100 text-sm">Document Inside Cell</h2>
+                <h2 className="font-medium text-[13px] text-[var(--fs-ink)]">Cell Document</h2>
               </div>
               <button
                 type="button"
                 onClick={() => setDocDrawerCell(null)}
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400"
+                className="fs-btn-subtle p-1.5 rounded-md"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-5 flex-1 overflow-y-auto space-y-4">
+            <div className="p-6 flex-1 overflow-y-auto space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-1">
-                  Document Title
+                <label className="block text-[11px] font-medium text-[var(--fs-subtle)] uppercase tracking-wider mb-1.5">
+                  Title
                 </label>
                 <input
                   type="text"
                   value={drawerCellData.docTitle || ''}
                   onChange={(e) => updateCell(docDrawerCell.r, docDrawerCell.c, { docTitle: e.target.value })}
-                  placeholder="e.g. Meeting Notes, Project Spec, Research Brief..."
-                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-indigo-400 dark:focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-900/50 text-slate-900 dark:text-slate-100 dark:placeholder-slate-400 text-sm font-semibold outline-none"
+                  placeholder="Meeting notes, spec, research brief..."
+                  className="fs-input w-full px-3 py-2 rounded-md text-sm font-medium"
                 />
               </div>
 
               <div className="flex-1 flex flex-col">
-                <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-1">
-                  Full Document Content
+                <label className="block text-[11px] font-medium text-[var(--fs-subtle)] uppercase tracking-wider mb-1.5">
+                  Content
                 </label>
                 <textarea
-                  rows={14}
+                  rows={16}
                   value={drawerCellData.docContent || ''}
                   onChange={(e) => updateCell(docDrawerCell.r, docDrawerCell.c, { docContent: e.target.value })}
-                  placeholder="Write detailed notes, checklists, requirements, or paragraphs inside this cell. Saved automatically to your browser..."
-                  className="w-full px-3.5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-indigo-400 dark:focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-900/50 text-slate-900 dark:text-slate-100 dark:placeholder-slate-400 text-sm leading-relaxed outline-none resize-y"
+                  placeholder="Write detailed notes, checklists, or paragraphs inside this cell. Saved automatically to your browser..."
+                  className="fs-input w-full px-3.5 py-3 rounded-md text-[14px] leading-[1.65] resize-y"
                 />
               </div>
             </div>
 
-            <div className="px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 flex items-center justify-between gap-2 flex-wrap">
+            <div className="px-5 py-3 border-t border-[var(--fs-border)] bg-[var(--fs-chrome)] flex items-center justify-between gap-2 flex-wrap">
               <button
                 type="button"
                 onClick={() => {
@@ -3663,33 +3949,33 @@ export default function App() {
                   setDocDrawerCell(null);
                   showToast('Removed nested doc from cell');
                 }}
-                className="text-xs font-medium text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300"
+                className="text-xs font-medium text-rose-500 hover:text-rose-400"
               >
                 Remove Doc
               </button>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => {
                     const md = `# ${drawerCellData.docTitle || 'Cell Document'}\n\n${drawerCellData.docContent || ''}`;
                     safeCopyToClipboard(md);
-                    showToast('Copied cell doc as Markdown!');
+                    showToast('Copied cell doc as Markdown');
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-medium"
+                  className="fs-btn-outline inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium"
                 >
                   <Copy className="w-3 h-3" /> Copy MD
                 </button>
                 <button
                   type="button"
                   onClick={promoteCellDocToTab}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-violet-50 dark:bg-violet-950/60 hover:bg-violet-100 dark:hover:bg-violet-900/70 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800 text-xs font-semibold"
+                  className="fs-btn-outline inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium"
                 >
-                  <ArrowRightLeft className="w-3 h-3" /> Promote → Doc Tab
+                  <ArrowRightLeft className="w-3 h-3" /> Promote → Doc
                 </button>
                 <button
                   type="button"
                   onClick={() => setDocDrawerCell(null)}
-                  className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold"
+                  className="fs-primary-btn px-3.5 py-1.5 rounded-md text-xs font-medium"
                 >
                   Done
                 </button>
@@ -3700,59 +3986,64 @@ export default function App() {
       )}
 
       {/* ====================================================================
-          EXPORT & IMPORT MODAL (PDF, Excel, CSV, TSV, MD, HTML, JSON)
+          EXPORT & IMPORT MODAL
       ==================================================================== */}
       {showExportModal && (
-        <div className="fs-animate-backdrop fixed inset-0 z-50 bg-slate-900/40 dark:bg-slate-950/70 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="fs-animate-modal bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-xl overflow-hidden select-text">
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div className="fs-animate-backdrop fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex items-center justify-center p-4">
+          <div className="fs-animate-modal bg-[var(--fs-elevated)] rounded-xl shadow-2xl border border-[var(--fs-border)] w-full max-w-xl overflow-hidden select-text">
+            <div className="px-5 py-3.5 border-b border-[var(--fs-border)] flex items-center justify-between bg-[var(--fs-chrome)]">
               <div>
-                <h2 className="font-semibold text-slate-900 dark:text-slate-100 text-base">Download & Import</h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">100% browser-powered — instant exports with zero backend</p>
+                <h2 className="font-semibold text-[14px] text-[var(--fs-ink)]">Export & Import</h2>
+                <p className="text-[11px] text-[var(--fs-muted)]">100% browser-powered — instant exports with zero backend</p>
               </div>
-              <button type="button" onClick={() => setShowExportModal(false)} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400">
+              <button type="button" onClick={() => setShowExportModal(false)} className="fs-btn-subtle p-1.5 rounded-md">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-5 space-y-5">
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div className="p-5 space-y-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {[
-                  { id: 'excel', title: 'Excel (.xls)', desc: 'All tabs + styles', icon: FileSpreadsheet, color: 'text-emerald-700 bg-emerald-50 border-emerald-200 dark:text-emerald-300 dark:bg-emerald-950/50 dark:border-emerald-800' },
-                  { id: 'pdf', title: 'PDF (.pdf)', desc: 'Direct PDF download', icon: FileText, color: 'text-rose-700 bg-rose-50 border-rose-200 dark:text-rose-300 dark:bg-rose-950/50 dark:border-rose-800' },
-                  { id: 'csv', title: 'CSV (.csv)', desc: 'Active sheet data', icon: Table2, color: 'text-indigo-700 bg-indigo-50 border-indigo-200 dark:text-indigo-300 dark:bg-indigo-950/50 dark:border-indigo-800' },
-                  { id: 'tsv', title: 'TSV (.tsv)', desc: 'Tab-separated', icon: Table2, color: 'text-sky-700 bg-sky-50 border-sky-200 dark:text-sky-300 dark:bg-sky-950/50 dark:border-sky-800' },
-                  { id: 'md', title: 'Markdown (.md)', desc: 'Tables + Cell Docs', icon: FileCode, color: 'text-slate-700 bg-slate-100 border-slate-200 dark:text-slate-200 dark:bg-slate-800 dark:border-slate-700' },
-                  { id: 'html', title: 'HTML (.html)', desc: 'Styled webpage', icon: ExternalLink, color: 'text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-950/50 dark:border-amber-800' },
-                  { id: 'json', title: 'JSON Backup', desc: 'Full restore file', icon: FileJson, color: 'text-violet-700 bg-violet-50 border-violet-200 dark:text-violet-300 dark:bg-violet-950/50 dark:border-violet-800' },
-                  { id: 'print', title: 'Print / PDF', desc: 'Browser print view', icon: Printer, color: 'text-slate-700 bg-white border-slate-200 dark:text-slate-200 dark:bg-slate-800/70 dark:border-slate-700' }
-                ].map(({ id, title, desc, icon: Icon, color }) => (
+                  { id: 'excel', title: 'Excel', ext: '.xls', desc: 'Tabs + styles', icon: FileSpreadsheet },
+                  { id: 'pdf', title: 'PDF', ext: '.pdf', desc: 'Direct download', icon: FileText },
+                  { id: 'csv', title: 'CSV', ext: '.csv', desc: 'Active sheet', icon: Table2 },
+                  { id: 'tsv', title: 'TSV', ext: '.tsv', desc: 'Tab-separated', icon: Table2 },
+                  { id: 'md', title: 'Markdown', ext: '.md', desc: 'Tables + docs', icon: FileCode },
+                  { id: 'html', title: 'HTML', ext: '.html', desc: 'Styled page', icon: ExternalLink },
+                  { id: 'json', title: 'JSON', ext: '.json', desc: 'Full backup', icon: FileJson },
+                  { id: 'print', title: 'Print', ext: 'view', desc: 'Browser print', icon: Printer }
+                ].map(({ id, title, ext, desc, icon: Icon }) => (
                   <button
                     key={id}
                     type="button"
                     onClick={() => handleExport(id)}
-                    className={`p-3 rounded-xl border text-left hover:shadow-md transition-all flex flex-col gap-1 ${color}`}
+                    className="group p-3 rounded-lg bg-[var(--fs-surface)] border border-[var(--fs-border)] hover:border-[var(--fs-accent)] text-left transition-colors flex flex-col gap-1.5"
                   >
-                    <Icon className="w-4 h-4" />
-                    <div className="font-semibold text-xs">{title}</div>
-                    <div className="text-[11px] opacity-80">{desc}</div>
+                    <div className="flex items-center justify-between">
+                      <Icon className="w-4 h-4 text-[var(--fs-muted)] group-hover:text-[var(--fs-accent-ink)]" />
+                      <span className="font-mono text-[10px] text-[var(--fs-subtle)]">{ext}</span>
+                    </div>
+                    <div>
+                      <div className="font-medium text-xs text-[var(--fs-ink)]">{title}</div>
+                      <div className="text-[10px] text-[var(--fs-subtle)]">{desc}</div>
+                    </div>
                   </button>
                 ))}
               </div>
 
-              <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
-                <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 cursor-pointer transition-colors">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0">
+              <div className="pt-3 border-t border-[var(--fs-border)]">
+                <label className="flex items-center justify-between gap-3 p-3.5 rounded-lg border border-dashed border-[var(--fs-border-strong)] hover:border-[var(--fs-accent)] bg-[var(--fs-surface)] cursor-pointer transition-colors">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-8 h-8 rounded-md bg-[var(--fs-chrome)] border border-[var(--fs-border)] text-[var(--fs-muted)] flex items-center justify-center shrink-0">
                       <Upload className="w-4 h-4" />
                     </div>
-                    <div>
-                      <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">Import JSON Backup or CSV / TSV File</div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400">Restore a full workbook or add a CSV as a new sheet</div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-[var(--fs-ink)]">Import JSON Backup, CSV, or TSV</div>
+                      <div className="text-[11px] text-[var(--fs-subtle)] truncate">Restore a workbook or append a table as a new sheet</div>
                     </div>
                   </div>
                   <input type="file" accept=".json,.csv,.tsv,.txt" onChange={handleFileImport} className="hidden" />
-                  <span className="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-medium shrink-0">Browse</span>
+                  <span className="fs-btn-outline px-2.5 py-1 rounded-md text-xs font-medium shrink-0">Browse</span>
                 </label>
               </div>
             </div>
@@ -3761,27 +4052,29 @@ export default function App() {
       )}
 
       {/* ====================================================================
-          SHARE & LIVE SYNC MODAL (100% Frontend)
+          SHARE & LIVE SYNC MODAL
       ==================================================================== */}
       {showShareModal && (
-        <div className="fs-animate-backdrop fixed inset-0 z-50 bg-slate-900/40 dark:bg-slate-950/70 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="fs-animate-modal bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-lg overflow-hidden select-text">
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div className="fs-animate-backdrop fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex items-center justify-center p-4">
+          <div className="fs-animate-modal bg-[var(--fs-elevated)] rounded-xl shadow-2xl border border-[var(--fs-border)] w-full max-w-lg overflow-hidden select-text">
+            <div className="px-5 py-3.5 border-b border-[var(--fs-border)] flex items-center justify-between bg-[var(--fs-chrome)]">
               <div className="flex items-center gap-2">
-                <Share2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                <h2 className="font-semibold text-slate-900 dark:text-slate-100 text-base">Share & Live Sync</h2>
+                <Share2 className="w-4 h-4 text-[var(--fs-accent-ink)]" />
+                <h2 className="font-semibold text-[14px] text-[var(--fs-ink)]">Share & Live Sync</h2>
               </div>
-              <button type="button" onClick={() => setShowShareModal(false)} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400">
+              <button type="button" onClick={() => setShowShareModal(false)} className="fs-btn-subtle p-1.5 rounded-md">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="px-5 pt-3 flex gap-2 border-b border-slate-100 dark:border-slate-800">
+            <div className="px-5 flex gap-4 border-b border-[var(--fs-border)] bg-[var(--fs-chrome)]/60">
               <button
                 type="button"
                 onClick={() => setShareTab('share')}
-                className={`pb-2.5 text-xs font-semibold border-b-2 transition-colors ${
-                  shareTab === 'share' ? 'border-indigo-600 text-indigo-700 dark:border-indigo-400 dark:text-indigo-300' : 'border-transparent text-slate-500 dark:text-slate-400'
+                className={`py-2.5 text-xs font-medium border-b-2 transition-colors ${
+                  shareTab === 'share'
+                    ? 'border-[var(--fs-accent)] text-[var(--fs-ink)]'
+                    : 'border-transparent text-[var(--fs-muted)] hover:text-[var(--fs-ink)]'
                 }`}
               >
                 Share Link & Code
@@ -3789,127 +4082,129 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShareTab('import')}
-                className={`pb-2.5 text-xs font-semibold border-b-2 transition-colors ${
-                  shareTab === 'import' ? 'border-indigo-600 text-indigo-700 dark:border-indigo-400 dark:text-indigo-300' : 'border-transparent text-slate-500 dark:text-slate-400'
+                className={`py-2.5 text-xs font-medium border-b-2 transition-colors ${
+                  shareTab === 'import'
+                    ? 'border-[var(--fs-accent)] text-[var(--fs-ink)]'
+                    : 'border-transparent text-[var(--fs-muted)] hover:text-[var(--fs-ink)]'
                 }`}
               >
-                Open Shared Link / Code
+                Open Shared Link
               </button>
             </div>
 
             <div className="p-5 space-y-4">
               {shareTab === 'share' ? (
                 <>
-                  <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 flex items-start gap-2.5">
-                    <Radio className="w-4 h-4 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
-                    <div className="text-xs text-emerald-900 dark:text-emerald-200 leading-relaxed">
+                  <div className="p-3 rounded-lg bg-[var(--fs-accent-soft)] border border-[var(--fs-accent)]/20 flex items-start gap-2.5">
+                    <Radio className="w-4 h-4 text-[var(--fs-accent-ink)] mt-0.5 shrink-0" />
+                    <div className="text-xs text-[var(--fs-ink)] leading-relaxed">
                       {shareApiAvailable && activeShareId ? (
                         <>
-                          <strong>Short Live Link Active ({activeShareId}):</strong> Anyone with this short link can open and sync edits live across tabs or devices on your network!
+                          <strong className="font-semibold">Short Live Link ({activeShareId})</strong> — anyone with this link syncs edits live across tabs and devices.
                         </>
                       ) : (
                         <>
-                          <strong>Live Multi-Tab Sync is Active:</strong> Open this app in multiple tabs on your browser and every edit updates live in real time via <code className="font-mono">BroadcastChannel</code>.
+                          <strong className="font-semibold">Multi-Tab Sync Active</strong> — edits sync live across browser tabs via <code className="font-mono text-[11px]">BroadcastChannel</code>.
                         </>
                       )}
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      Universal Share Link <span className="font-normal text-slate-500 dark:text-slate-400">(Works anywhere in the world — no backend needed)</span>
+                    <label className="block text-[11px] font-medium text-[var(--fs-muted)] mb-1.5">
+                      Universal Share Link <span className="text-[var(--fs-subtle)] font-normal">(zero backend)</span>
                     </label>
                     <div className="flex gap-2">
                       <input
                         type="text"
                         readOnly
                         value={isGeneratingShare && !universalShareUrl ? 'Compressing link...' : universalShareUrl}
-                        className="flex-1 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-300 outline-none"
+                        className="fs-input flex-1 px-3 py-1.5 rounded-md text-xs font-mono text-[var(--fs-muted)]"
                       />
                       <button
                         type="button"
                         disabled={!universalShareUrl}
                         onClick={() => {
                           safeCopyToClipboard(universalShareUrl);
-                          showToast('Copied Universal Share Link!');
+                          showToast('Copied Universal Share Link');
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-xs font-semibold shrink-0"
+                        className="fs-primary-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md disabled:opacity-40 text-xs font-medium shrink-0"
                       >
-                        <Copy className="w-3.5 h-3.5" /> Copy Link
+                        <Copy className="w-3.5 h-3.5" /> Copy
                       </button>
                     </div>
                   </div>
 
                   {liveRoomUrl && (
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                        Short Live Room Link <span className="font-normal text-slate-500 dark:text-slate-400">(Code: {activeShareId} — live sync on this server)</span>
+                      <label className="block text-[11px] font-medium text-[var(--fs-muted)] mb-1.5">
+                        Short Live Room <span className="text-[var(--fs-subtle)] font-normal font-mono">({activeShareId})</span>
                       </label>
                       <div className="flex gap-2">
                         <input
                           type="text"
                           readOnly
                           value={liveRoomUrl}
-                          className="flex-1 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-300 outline-none"
+                          className="fs-input flex-1 px-3 py-1.5 rounded-md text-xs font-mono text-[var(--fs-muted)]"
                         />
                         <button
                           type="button"
                           onClick={() => {
                             safeCopyToClipboard(liveRoomUrl);
-                            showToast('Copied Short Live Room Link!');
+                            showToast('Copied Short Live Room Link');
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-semibold shrink-0"
+                          className="fs-btn-outline inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium shrink-0"
                         >
-                          <Copy className="w-3.5 h-3.5" /> Copy Short
+                          <Copy className="w-3.5 h-3.5" /> Copy
                         </button>
                       </div>
                     </div>
                   )}
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      Compressed Share Code <span className="font-normal text-slate-500 dark:text-slate-400">(Paste on any PC / Phone)</span>
+                    <label className="block text-[11px] font-medium text-[var(--fs-muted)] mb-1.5">
+                      Compressed Share Code
                     </label>
                     <div className="flex gap-2">
                       <input
                         type="text"
                         readOnly
                         value={isGeneratingShare && !compressedShareCode ? 'Compressing...' : compressedShareCode}
-                        className="flex-1 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-300 outline-none"
+                        className="fs-input flex-1 px-3 py-1.5 rounded-md text-xs font-mono text-[var(--fs-muted)]"
                       />
                       <button
                         type="button"
                         disabled={!compressedShareCode}
                         onClick={() => {
                           safeCopyToClipboard(compressedShareCode);
-                          showToast('Copied Compressed Share Code!');
+                          showToast('Copied Compressed Share Code');
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 disabled:opacity-40 text-white text-xs font-semibold shrink-0"
+                        className="fs-btn-outline inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md disabled:opacity-40 text-xs font-medium shrink-0"
                       >
-                        <Copy className="w-3.5 h-3.5" /> Copy Code
+                        <Copy className="w-3.5 h-3.5" /> Copy
                       </button>
                     </div>
                   </div>
                 </>
               ) : (
                 <div className="space-y-3">
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    Paste any Share Link (#f=..., #s=..., #flexsheet=...) or Share Code
+                  <label className="block text-xs font-medium text-[var(--fs-muted)]">
+                    Paste a Share Link (<code className="font-mono">#f=...</code>, <code className="font-mono">#s=...</code>, <code className="font-mono">#flexsheet=...</code>) or code
                   </label>
                   <textarea
                     rows={4}
                     value={importCodeInput}
                     onChange={(e) => setImportCodeInput(e.target.value)}
                     placeholder="Paste #f=..., #s=..., or share code here..."
-                    className="w-full p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-indigo-400 dark:focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-900/50 text-slate-900 dark:text-slate-100 dark:placeholder-slate-400 text-xs font-mono outline-none"
+                    className="fs-input w-full p-3 rounded-lg text-xs font-mono"
                   />
                   <button
                     type="button"
                     onClick={handleImportShareCode}
                     disabled={!importCodeInput.trim()}
-                    className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-xs font-semibold flex items-center justify-center gap-1.5"
+                    className="fs-primary-btn w-full py-2 rounded-md disabled:opacity-40 text-xs font-medium flex items-center justify-center gap-1.5"
                   >
-                    <FolderOpen className="w-4 h-4" /> Load Shared Workbook
+                    <FolderOpen className="w-3.5 h-3.5" /> Load Shared Workbook
                   </button>
                 </div>
               )}
@@ -3919,31 +4214,32 @@ export default function App() {
       )}
 
       {/* ====================================================================
-          RESET CONFIRMATION MODAL (No window.confirm!)
+          NEW / RESET CONFIRMATION MODAL
       ==================================================================== */}
       {confirmResetOpen && (
-        <div className="fs-animate-backdrop fixed inset-0 z-50 bg-slate-900/40 dark:bg-slate-950/70 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="fs-animate-modal bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-sm p-5 space-y-4">
-            <div className="flex items-center gap-2.5 text-indigo-600 dark:text-indigo-400">
-              <FilePlus2 className="w-5 h-5" />
-              <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-sm">New Blank Workspace or Demo?</h3>
+        <div className="fs-animate-backdrop fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex items-center justify-center p-4">
+          <div className="fs-animate-modal bg-[var(--fs-elevated)] rounded-xl shadow-2xl border border-[var(--fs-border)] w-full max-w-sm p-5 space-y-4">
+            <div className="flex items-center gap-2">
+              <FilePlus2 className="w-4 h-4 text-[var(--fs-accent-ink)]" />
+              <h3 className="font-semibold text-[14px] text-[var(--fs-ink)]">New Workspace</h3>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Start with a clean blank Excel sheet (you can mix Docs & remix tabs anytime), or load the sample demo template.
+            <p className="text-xs text-[var(--fs-muted)] leading-relaxed">
+              Start fresh with a blank spreadsheet, rich doc, split workspace, or load the sample template.
             </p>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => {
                   commitWorkbook(createBlankWorkbook());
+                  setViewMode('sheet');
                   setSelected({ r: 0, c: 0 });
                   setIsEditing(false);
                   setConfirmResetOpen(false);
-                  showToast('Started blank Excel workspace');
+                  showToast('Started blank spreadsheet');
                 }}
-                className="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center gap-1.5"
+                className="fs-primary-btn px-3 py-2 rounded-md text-xs font-medium flex items-center justify-center gap-1.5"
               >
-                <Table2 className="w-3.5 h-3.5" /> Blank Excel
+                <Table2 className="w-3.5 h-3.5" /> Blank Sheet
               </button>
               <button
                 type="button"
@@ -3964,10 +4260,11 @@ export default function App() {
                       }
                     ]
                   });
+                  setViewMode('doc');
                   setConfirmResetOpen(false);
-                  showToast('Started blank Doc workspace');
+                  showToast('Started blank doc');
                 }}
-                className="px-3 py-2 rounded-xl text-xs font-semibold bg-violet-600 hover:bg-violet-700 text-white flex items-center justify-center gap-1.5"
+                className="fs-btn-outline px-3 py-2 rounded-md text-xs font-medium flex items-center justify-center gap-1.5"
               >
                 <FileText className="w-3.5 h-3.5" /> Blank Doc
               </button>
@@ -4000,32 +4297,34 @@ export default function App() {
                       }
                     ]
                   });
+                  setViewMode('split');
                   setSelected({ r: 0, c: 0 });
                   setIsEditing(false);
                   setConfirmResetOpen(false);
-                  showToast('Started Excel + Doc mix workspace');
+                  showToast('Started Split workspace');
                 }}
-                className="px-3 py-2 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center gap-1.5"
+                className="fs-btn-outline px-3 py-2 rounded-md text-xs font-medium flex items-center justify-center gap-1.5"
               >
-                <Layers className="w-3.5 h-3.5" /> Excel + Doc Mix
+                <Columns className="w-3.5 h-3.5" /> Split Mix
               </button>
               <button
                 type="button"
                 onClick={() => {
                   commitWorkbook(createInitialWorkbook());
+                  setViewMode('sheet');
                   setConfirmResetOpen(false);
-                  showToast('Loaded sample demo template');
+                  showToast('Loaded sample template');
                 }}
-                className="px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white flex items-center justify-center gap-1.5"
+                className="fs-btn-outline px-3 py-2 rounded-md text-xs font-medium flex items-center justify-center gap-1.5"
               >
                 <Sparkles className="w-3.5 h-3.5" /> Load Demo
               </button>
             </div>
-            <div className="flex justify-end">
+            <div className="flex justify-end pt-1">
               <button
                 type="button"
                 onClick={() => setConfirmResetOpen(false)}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200"
+                className="fs-btn-subtle px-3 py-1.5 rounded-md text-xs font-medium"
               >
                 Cancel
               </button>
@@ -4038,8 +4337,8 @@ export default function App() {
           TOAST NOTIFICATION
       ==================================================================== */}
       {toast && (
-        <div className="fs-animate-toast fixed bottom-14 right-4 z-50 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 dark:border dark:border-slate-700 text-white text-xs font-medium shadow-lg flex items-center gap-2">
-          <Check className="w-3.5 h-3.5 text-emerald-400" />
+        <div className="fs-animate-toast fixed bottom-12 right-4 z-50 px-3 py-2 rounded-md bg-[var(--fs-elevated)] border border-[var(--fs-border-strong)] text-[var(--fs-ink)] text-xs font-medium shadow-lg flex items-center gap-2">
+          <Check className="w-3.5 h-3.5 text-[var(--fs-accent)]" />
           <span>{toast.msg}</span>
         </div>
       )}
