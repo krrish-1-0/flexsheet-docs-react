@@ -13,11 +13,11 @@
   --fs-border-strong: #cfd5df;
   --fs-ink: #141820;
   --fs-muted: #5a6475;
-  --fs-subtle: #8892a2;
-  --fs-accent: #0d9488;
-  --fs-accent-hover: #0f766e;
+  --fs-subtle: #626d7f;
+  --fs-accent: #0f766e;
+  --fs-accent-hover: #115e59;
   --fs-accent-soft: rgba(13, 148, 136, 0.09);
-  --fs-accent-ring: #0d9488;
+  --fs-accent-ring: #0f766e;
   --fs-accent-ink: #0f766e;
   --fs-accent-contrast: #ffffff;
 }
@@ -33,7 +33,7 @@ html.dark {
   --fs-border-strong: #323949;
   --fs-ink: #edf0f4;
   --fs-muted: #8c96a8;
-  --fs-subtle: #5d677a;
+  --fs-subtle: #7c879c;
   --fs-accent: #14b8a6;
   --fs-accent-hover: #2dd4bf;
   --fs-accent-soft: rgba(20, 184, 166, 0.13);
