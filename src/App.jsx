@@ -170,6 +170,9 @@ function decodeCodeToWorkbook(code) {
       break;
     }
   }
+  if (!clean || clean.length > 500000) {
+    throw new Error('Invalid or empty share payload');
+  }
   const bytes = base64UrlToBytes(clean);
   const json = new TextDecoder().decode(bytes);
   const parsed = JSON.parse(json);
