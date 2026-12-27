@@ -302,3 +302,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   outline: 2px solid var(--accent, #0d9488);
   outline-offset: 2px;
 }
+
+/* === FlexSheet Docs UI/UX Polish Layer (Non-Breaking) === */
+html { scroll-behavior: smooth; caret-color: var(--fs-accent, #0f766e); }
+* { scrollbar-width: thin; scrollbar-color: var(--fs-border-strong, #cfd5df) transparent; }
+.overflow-auto, .overflow-x-auto, .overflow-y-auto { overscroll-behavior: contain; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+button, a, [role="tab"], [role="button"] { touch-action: manipulation; transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease; }
+:where(button, a, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--fs-accent-ring, var(--fs-accent, #0f766e)); outline-offset: 2px; }
+@media (pointer: coarse) { button, [role="tab"] { min-height: 38px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
