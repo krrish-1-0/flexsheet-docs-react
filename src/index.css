@@ -313,3 +313,48 @@ button, a, [role="tab"], [role="button"] { touch-action: manipulation; transitio
 :where(button, a, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--fs-accent-ring, var(--fs-accent, #0f766e)); outline-offset: 2px; }
 @media (pointer: coarse) { button, [role="tab"] { min-height: 38px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+/* === FlexSheet Docs 2026 Deep UI/UX Upgrade === */
+:root {
+  scroll-padding-top: 76px;
+  scroll-padding-left: 48px;
+  scroll-padding-bottom: max(56px, env(safe-area-inset-bottom, 16px));
+}
+html, body, #root {
+  min-height: 100dvh;
+  font-feature-settings: "cv01" 1, "ss03" 1;
+}
+/* Lock vertical alignment of numeric cells, row indices, formula coordinates */
+table, th, td, input[type="number"], .font-mono, code, kbd, time {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+/* Prevent sticky column/row header hairline bleed and obscured focus (WCAG 2.4.11) */
+.overflow-auto, .overflow-x-auto, .overflow-y-auto {
+  scroll-padding-top: 72px;
+  scroll-padding-left: 48px;
+}
+thead th, .sticky {
+  background-clip: padding-box;
+}
+td:focus-visible, [role="gridcell"]:focus-visible {
+  outline: 2px solid var(--fs-accent, #0f766e);
+  outline-offset: -2px;
+  position: relative;
+  z-index: 10;
+}
+/* Safe-area bottom spacing for mobile sheet tabs & toolbars */
+footer, [role="tablist"].fixed, .fixed.bottom-0 {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+@media (prefers-reduced-transparency: reduce) {
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+@media (pointer: coarse) {
+  button:not(.compact-exempt), [role="tab"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
