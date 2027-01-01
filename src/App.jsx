@@ -3094,6 +3094,15 @@ export default function App() {
           <div className="flex items-center gap-2.5">
             <img src="/logo.svg" alt="FlexSheet Docs Logo" className="w-7 h-7 rounded-md shrink-0" />
             <span className="font-semibold text-sm tracking-[-0.015em]">FlexSheet Docs</span>
+            <a
+              href="https://my-website-profiles.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md border border-[var(--fs-border)] text-[11px] font-medium opacity-70 hover:opacity-100 transition-opacity"
+              title="Return to Studio Hub"
+            >
+              &larr; Hub
+            </a>
           </div>
           <button
             type="button"
