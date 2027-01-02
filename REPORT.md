@@ -35,3 +35,11 @@
 
 ## 3. Open Items
 - None blocking; all Lighthouse and responsive targets passed on Round 1.
+
+---
+
+## v2 Studio Redo (Web-App-Builder-Skills Upgrade — Jan 2, 2027)
+
+- **Design System & WCAG 2.2 AA (design-system/flexsheet-docs/MASTER.md)**: Preserved the Editorial Forest-Spruce & Warm Linen Paper theme (overriding generic Claymorphism per rontend-design restraint), and added scroll-margin-top: 96px; scroll-margin-left: 56px on 	d, [role="gridcell"] for WCAG 2.2 2.4.11 Focus Not Obscured behind frozen headers and the formula bar.
+- **Security Hardening**: Added OWASP CSV Formula Injection neutralization (^[=+\-@\t\r] guard) to uildDelimited CSV/TSV exports in src/App.jsx.
+- **Verified**: Clean Vite production build (128.2 kB app + 141.7 kB react vendor), Lighthouse v2 verified, 0 console errors.

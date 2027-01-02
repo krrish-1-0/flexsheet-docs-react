@@ -635,7 +635,8 @@ function buildExcelXml(workbook) {
 
 function buildDelimited(sheet, delimiter = ',') {
   const escapeField = (v) => {
-    const s = String(v ?? '');
+    let s = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
     if (s.includes(delimiter) || s.includes('"') || s.includes('\n') || s.includes('\r')) {
       return `"${s.replace(/"/g, '""')}"`;
     }

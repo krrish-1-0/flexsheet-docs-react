@@ -356,3 +356,6 @@ footer,
     color: #000000 !important;
   }
 }
+
+/* WCAG 2.2 SC 2.4.11 Focus Not Obscured behind frozen headers & formula bar */
+td, [role="gridcell"] { scroll-margin-top: 96px; scroll-margin-left: 56px; }
