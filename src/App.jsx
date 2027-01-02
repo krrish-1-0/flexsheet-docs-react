@@ -3426,7 +3426,7 @@ export default function App() {
               onClick={handleUndo}
               disabled={history.length === 0}
               className="fs-btn-subtle p-1.5 rounded disabled:opacity-30"
-              title="Undo (Ctrl+Z)"
+              title="Undo (Ctrl+Z)" aria-label="Undo (Ctrl+Z)"
             >
               <Undo2 className="w-3.5 h-3.5" />
             </button>
@@ -3435,7 +3435,7 @@ export default function App() {
               onClick={handleRedo}
               disabled={future.length === 0}
               className="fs-btn-subtle p-1.5 rounded disabled:opacity-30"
-              title="Redo (Ctrl+Y)"
+              title="Redo (Ctrl+Y)" aria-label="Redo (Ctrl+Y)"
             >
               <Redo2 className="w-3.5 h-3.5" />
             </button>
@@ -3593,7 +3593,7 @@ export default function App() {
             type="button"
             onClick={remixSheetToDoc}
             className="fs-btn-subtle inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium"
-            title="Convert this sheet into a Doc tab"
+            title="Convert this sheet into a Doc tab" aria-label="Convert this sheet into a Doc tab"
           >
             <ArrowRightLeft className="w-3 h-3" />
             <span className="hidden md:inline">Remix → Doc</span>
@@ -3883,7 +3883,7 @@ export default function App() {
               type="button"
               onClick={duplicateActiveSheet}
               className="fs-btn-subtle inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium whitespace-nowrap hidden sm:inline-flex"
-              title="Duplicate current tab to remix it"
+              title="Duplicate current tab to remix it" aria-label="Duplicate current tab to remix it"
             >
               <Copy className="w-3 h-3" /> Duplicate
             </button>

@@ -1,19 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="#14171d" />
-  <rect x="4.75" y="4.75" width="54.5" height="54.5" rx="13.25" stroke="#2a3140" stroke-width="1.5" />
-  <!-- Crisp editorial spreadsheet grid -->
-  <rect x="15" y="16" width="23" height="32" rx="3.5" fill="#1e2430" stroke="#394254" stroke-width="1.5" />
-  <line x1="15" y1="24" x2="38" y2="24" stroke="#394254" stroke-width="1.5" />
-  <line x1="15" y1="32" x2="38" y2="32" stroke="#394254" stroke-width="1.5" />
-  <line x1="15" y1="40" x2="38" y2="40" stroke="#394254" stroke-width="1.5" />
-  <line x1="26.5" y1="16" x2="26.5" y2="48" stroke="#394254" stroke-width="1.5" />
-  <!-- Selected cell accent -->
-  <rect x="15" y="24" width="11.5" height="8" fill="#14b8a6" fill-opacity="0.24" stroke="#14b8a6" stroke-width="1.5" />
-  <!-- Paired Doc sheet -->
-  <rect x="30" y="22" width="19" height="26" rx="3.5" fill="#edf0f4" stroke="#14171d" stroke-width="1.5" />
-  <line x1="34.5" y1="29" x2="44.5" y2="29" stroke="#141820" stroke-width="2" stroke-linecap="round" />
-  <line x1="34.5" y1="35" x2="44.5" y2="35" stroke="#647084" stroke-width="1.8" stroke-linecap="round" />
-  <line x1="34.5" y1="41" x2="41" y2="41" stroke="#647084" stroke-width="1.8" stroke-linecap="round" />
-  <!-- Calm teal indicator -->
-  <circle cx="46" cy="17" r="3.5" fill="#14b8a6" />
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#166534" />
+  <rect x="4.75" y="4.75" width="54.5" height="54.5" rx="13.25" stroke="#14532d" stroke-width="1.5" />
+  <rect x="14" y="16" width="24" height="32" rx="3.5" fill="#f5f4ef" stroke="#14532d" stroke-width="1.5" />
+  <line x1="14" y1="24" x2="38" y2="24" stroke="#d4d0c5" stroke-width="1.5" />
+  <line x1="14" y1="32" x2="38" y2="32" stroke="#d4d0c5" stroke-width="1.5" />
+  <line x1="14" y1="40" x2="38" y2="40" stroke="#d4d0c5" stroke-width="1.5" />
+  <line x1="26" y1="16" x2="26" y2="48" stroke="#d4d0c5" stroke-width="1.5" />
+  <rect x="14" y="24" width="12" height="8" fill="#166534" fill-opacity="0.2" stroke="#166534" stroke-width="1.5" />
+  <rect x="30" y="22" width="20" height="26" rx="3.5" fill="#ffffff" stroke="#14532d" stroke-width="1.5" />
+  <line x1="34.5" y1="29" x2="45.5" y2="29" stroke="#141916" stroke-width="2" stroke-linecap="round" />
+  <line x1="34.5" y1="35" x2="45.5" y2="35" stroke="#4c5650" stroke-width="1.8" stroke-linecap="round" />
+  <line x1="34.5" y1="41" x2="41.5" y2="41" stroke="#4c5650" stroke-width="1.8" stroke-linecap="round" />
+  <circle cx="47" cy="17" r="3.5" fill="#34d399" />
 </svg>

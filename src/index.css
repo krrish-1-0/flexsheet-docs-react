@@ -2,52 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   FlexSheet Docs — Editorial Forest-Spruce & Warm Linen Design System (2027)
+   Warm Linen Paper Light / Deep Pine-Obsidian Dark · Crisp 1px Ledger Grid
+   ========================================================================== */
+
 :root {
   color-scheme: light;
-  --fs-canvas: #f6f7f9;
-  --fs-chrome: #fafbfc;
+  scroll-padding-top: 76px;
+  scroll-padding-left: 48px;
+  scroll-padding-bottom: max(56px, env(safe-area-inset-bottom, 16px));
+
+  /* Editorial Warm Linen Paper */
+  --fs-canvas: #f5f4ef;
+  --fs-chrome: #faf9f5;
   --fs-surface: #ffffff;
   --fs-elevated: #ffffff;
-  --fs-hover: #f1f3f6;
-  --fs-border: #e4e7ec;
-  --fs-border-strong: #cfd5df;
-  --fs-ink: #141820;
-  --fs-muted: #5a6475;
-  --fs-subtle: #626d7f;
-  --fs-accent: #0f766e;
-  --fs-accent-hover: #115e59;
-  --fs-accent-soft: rgba(13, 148, 136, 0.09);
-  --fs-accent-ring: #0f766e;
-  --fs-accent-ink: #0f766e;
+  --fs-hover: #eeece4;
+  --fs-border: #dcd9ce;
+  --fs-border-strong: #c4c0b2;
+
+  /* Forest-Ink Hierarchy (WCAG AAA/AA) */
+  --fs-ink: #141916;
+  --fs-muted: #4c5650;
+  --fs-subtle: #5c6760;
+
+  /* Signature British Racing Forest Green Accent (>7.1:1 AAA) */
+  --fs-accent: #166534;
+  --fs-accent-hover: #14532d;
+  --fs-accent-soft: rgba(22, 101, 52, 0.1);
+  --fs-accent-ring: #166534;
+  --fs-accent-ink: #166534;
   --fs-accent-contrast: #ffffff;
 }
 
 html.dark {
   color-scheme: dark;
-  --fs-canvas: #0e1014;
-  --fs-chrome: #14171d;
-  --fs-surface: #111419;
-  --fs-elevated: #191d25;
-  --fs-hover: #1d222c;
-  --fs-border: #232833;
-  --fs-border-strong: #323949;
-  --fs-ink: #edf0f4;
-  --fs-muted: #8c96a8;
-  --fs-subtle: #7c879c;
-  --fs-accent: #14b8a6;
-  --fs-accent-hover: #2dd4bf;
-  --fs-accent-soft: rgba(20, 184, 166, 0.13);
-  --fs-accent-ring: #14b8a6;
-  --fs-accent-ink: #2dd4bf;
-  --fs-accent-contrast: #081211;
+  --fs-canvas: #0b0f0d;
+  --fs-chrome: #111714;
+  --fs-surface: #0e1411;
+  --fs-elevated: #161f1b;
+  --fs-hover: #1b2621;
+  --fs-border: #222c27;
+  --fs-border-strong: #32413a;
+
+  --fs-ink: #ecf2ee;
+  --fs-muted: #93a39b;
+  --fs-subtle: #82938b;
+
+  /* Luminous Mint-Emerald Accent (>10:1 AAA with dark ink) */
+  --fs-accent: #34d399;
+  --fs-accent-hover: #6ee7b7;
+  --fs-accent-soft: rgba(52, 211, 153, 0.14);
+  --fs-accent-ring: #34d399;
+  --fs-accent-ink: #6ee7b7;
+  --fs-accent-contrast: #06130e;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    caret-color: var(--fs-accent);
+  }
+
   html,
   body,
   #root {
     min-height: 100dvh;
     height: 100dvh;
+    font-feature-settings: "cv01" 1, "ss03" 1;
   }
 
   body {
@@ -65,12 +88,30 @@ html.dark {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  table td,
-  table th {
-    font-variant-numeric: tabular-nums;
+  table,
+  th,
+  td,
+  input[type="number"],
+  .font-mono,
+  code,
+  kbd,
+  time {
+    font-variant-numeric: tabular-nums lining-nums;
   }
 
-  /* Refined thin scrollbars */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--fs-border-strong) transparent;
+  }
+
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -81,37 +122,42 @@ html.dark {
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(100, 112, 132, 0.28);
+    background: rgba(76, 86, 80, 0.28);
     border-radius: 9999px;
     border: 2px solid transparent;
     background-clip: padding-box;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(100, 112, 132, 0.48);
+    background: rgba(76, 86, 80, 0.48);
     border: 2px solid transparent;
     background-clip: padding-box;
   }
 
   html.dark ::-webkit-scrollbar-thumb {
-    background: rgba(140, 150, 168, 0.24);
+    background: rgba(147, 163, 155, 0.24);
     border: 2px solid transparent;
     background-clip: padding-box;
   }
 
   html.dark ::-webkit-scrollbar-thumb:hover {
-    background: rgba(140, 150, 168, 0.42);
+    background: rgba(147, 163, 155, 0.42);
     border: 2px solid transparent;
     background-clip: padding-box;
   }
 
   ::selection {
-    background: rgba(20, 184, 166, 0.22);
+    background: rgba(22, 101, 52, 0.18);
+    color: inherit;
+  }
+
+  html.dark ::selection {
+    background: rgba(52, 211, 153, 0.24);
     color: inherit;
   }
 }
 
-/* Crisp hairline spreadsheet utilities */
+/* Crisp Hairline Spreadsheet & Editorial Ledger Utilities */
 .fs-cell-selected {
   box-shadow: inset 0 0 0 1.5px var(--fs-accent-ring);
 }
@@ -123,6 +169,7 @@ html.dark {
 .fs-primary-btn {
   background-color: var(--fs-accent);
   color: var(--fs-accent-contrast);
+  font-weight: 600;
 }
 
 .fs-primary-btn:hover:not(:disabled) {
@@ -157,12 +204,13 @@ html.dark {
 }
 
 .fs-btn-accent-soft:hover:not(:disabled) {
-  border-color: rgba(20, 184, 166, 0.3);
+  border-color: color-mix(in srgb, var(--fs-accent) 36%, transparent);
 }
 
 .fs-tab-active {
   color: var(--fs-ink);
   background-color: var(--fs-surface);
+  font-weight: 600;
   box-shadow: inset 0 -2px 0 0 var(--fs-accent);
 }
 
@@ -196,37 +244,33 @@ html.dark {
   font-variant-numeric: tabular-nums;
 }
 
+.overflow-auto,
+.overflow-x-auto,
+.overflow-y-auto {
+  overscroll-behavior: contain;
+  scroll-padding-top: 72px;
+  scroll-padding-left: 48px;
+}
+
+thead th,
+.sticky {
+  background-clip: padding-box;
+}
+
+/* Motion */
 @keyframes fsFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fsModalPop {
-  from {
-    opacity: 0;
-    transform: scale(0.98) translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+  from { opacity: 0; transform: scale(0.98) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 @keyframes fsDrawerSlide {
-  from {
-    opacity: 0.7;
-    transform: translateX(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0.7; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes fsBackdropIn {
@@ -235,49 +279,65 @@ html.dark {
 }
 
 @keyframes fsToastIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @layer utilities {
-  .fs-animate-fade-up {
-    animation: fsFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .fs-animate-modal {
-    animation: fsModalPop 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .fs-animate-drawer {
-    animation: fsDrawerSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .fs-animate-toast {
-    animation: fsToastIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .fs-animate-backdrop {
-    animation: fsBackdropIn 0.14s ease-out both;
-  }
+  .fs-animate-fade-up { animation: fsFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .fs-animate-modal { animation: fsModalPop 0.15s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .fs-animate-drawer { animation: fsDrawerSlide 0.18s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .fs-animate-toast { animation: fsToastIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .fs-animate-backdrop { animation: fsBackdropIn 0.14s ease-out both; }
 }
 
-button:not(:disabled) {
-  transition:
-    background-color 120ms ease,
-    color 120ms ease,
-    border-color 120ms ease,
-    opacity 120ms ease;
+button,
+a,
+[role="tab"],
+[role="button"] {
+  touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+:where(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--fs-accent-ring);
+  outline-offset: 2px;
+}
+
+td:focus-visible,
+[role="gridcell"]:focus-visible {
+  outline: 2px solid var(--fs-accent-ring);
+  outline-offset: -2px;
+  position: relative;
+  z-index: 10;
+}
+
+footer,
+[role="tablist"].fixed,
+.fixed.bottom-0 {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+@media (pointer: coarse) {
+  button:not(.compact-exempt),
+  [role="tab"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fs-animate-fade-up,
-  .fs-animate-modal,
-  .fs-animate-drawer,
-  .fs-animate-toast,
-  .fs-animate-backdrop {
-    animation: none !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 }
 
@@ -294,67 +354,5 @@ button:not(:disabled) {
     height: auto !important;
     background: #ffffff !important;
     color: #000000 !important;
-  }
-}
-
-/* Accessible keyboard focus ring */
-button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-  outline: 2px solid var(--accent, #0d9488);
-  outline-offset: 2px;
-}
-
-/* === FlexSheet Docs UI/UX Polish Layer (Non-Breaking) === */
-html { scroll-behavior: smooth; caret-color: var(--fs-accent, #0f766e); }
-* { scrollbar-width: thin; scrollbar-color: var(--fs-border-strong, #cfd5df) transparent; }
-.overflow-auto, .overflow-x-auto, .overflow-y-auto { overscroll-behavior: contain; }
-h1, h2, h3 { text-wrap: balance; }
-p { text-wrap: pretty; }
-button, a, [role="tab"], [role="button"] { touch-action: manipulation; transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease; }
-:where(button, a, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--fs-accent-ring, var(--fs-accent, #0f766e)); outline-offset: 2px; }
-@media (pointer: coarse) { button, [role="tab"] { min-height: 38px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
-
-/* === FlexSheet Docs 2026 Deep UI/UX Upgrade === */
-:root {
-  scroll-padding-top: 76px;
-  scroll-padding-left: 48px;
-  scroll-padding-bottom: max(56px, env(safe-area-inset-bottom, 16px));
-}
-html, body, #root {
-  min-height: 100dvh;
-  font-feature-settings: "cv01" 1, "ss03" 1;
-}
-/* Lock vertical alignment of numeric cells, row indices, formula coordinates */
-table, th, td, input[type="number"], .font-mono, code, kbd, time {
-  font-variant-numeric: tabular-nums lining-nums;
-}
-/* Prevent sticky column/row header hairline bleed and obscured focus (WCAG 2.4.11) */
-.overflow-auto, .overflow-x-auto, .overflow-y-auto {
-  scroll-padding-top: 72px;
-  scroll-padding-left: 48px;
-}
-thead th, .sticky {
-  background-clip: padding-box;
-}
-td:focus-visible, [role="gridcell"]:focus-visible {
-  outline: 2px solid var(--fs-accent, #0f766e);
-  outline-offset: -2px;
-  position: relative;
-  z-index: 10;
-}
-/* Safe-area bottom spacing for mobile sheet tabs & toolbars */
-footer, [role="tablist"].fixed, .fixed.bottom-0 {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
-}
-@media (prefers-reduced-transparency: reduce) {
-  [class*="backdrop-blur"] {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-}
-@media (pointer: coarse) {
-  button:not(.compact-exempt), [role="tab"] {
-    min-height: 44px;
-    min-width: 44px;
   }
 }

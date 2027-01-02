@@ -80,4 +80,13 @@ function flexsheetSharePlugin() {
 
 export default defineConfig({
   plugins: [react(), flexsheetSharePlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom'],
+        },
+      },
+    },
+  },
 });

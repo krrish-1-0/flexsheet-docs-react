@@ -3,23 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="FlexSheet Docs" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="canonical" href="https://flexsheet-docs-react.vercel.app/" />
+    <title>FlexSheet Docs — Editorial Spreadsheet &amp; Docs Workspace</title>
+    <meta
+      name="description"
+      content="FlexSheet Docs — Auto-expanding spreadsheet and rich document workspace with live formulas, nested cell docs, instant browser auto-save, and multi-format export."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flexsheet-docs-react.vercel.app/" />
+    <meta property="og:title" content="FlexSheet Docs — Editorial Spreadsheet &amp; Docs Workspace" />
+    <meta
+      property="og:description"
+      content="Auto-expanding spreadsheet and rich document workspace with live formulas, nested cell docs, and instant browser auto-save."
+    />
+    <meta property="og:image" content="https://flexsheet-docs-react.vercel.app/og-card.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FlexSheet Docs — Editorial Spreadsheet &amp; Docs Workspace" />
+    <meta
+      name="twitter:description"
+      content="Auto-expanding spreadsheet and rich document workspace with formulas, nested cell docs, and browser auto-save."
+    />
+    <meta name="twitter:image" content="https://flexsheet-docs-react.vercel.app/og-card.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=optional"
+      media="print"
+      onload="this.media='all'"
     />
-    <title>FlexSheet Docs — Spreadsheet &amp; Docs Workspace</title>
-      <meta name="description" content="FlexSheet Docs — Auto-expanding spreadsheet and rich document workspace with formulas, nested cell docs, and browser auto-save." />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="FlexSheet Docs — Spreadsheet &amp; Docs Workspace" />
-    <meta property="og:description" content="FlexSheet Docs — Auto-expanding spreadsheet and rich document workspace with formulas, nested cell docs, and browser auto-save." />
-    <meta name="twitter:card" content="summary" />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=optional"
+      />
+    </noscript>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('flexsheet_docs_dark_mode_v1') === 'true') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="antialiased">
     <div id="root"></div>
